@@ -12,6 +12,7 @@ window.SITE = {
   lectureDays: "Monday, Wednesday and Friday",
   assessWeeks: "10–16 Aug and 14–20 Sep",
   holidayNote: "Gandhi Jayanti (Friday 02 Oct) is a holiday.",
+  youSaid: [],                     // faculty edits: [{said:"Slides too fast", did:"Added a 2-minute recap each class"}]  (shows up to two on the home page)
   nextCohort: "July 2027",         // shown in the banner between cohorts
   updated: "10 Nov 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch

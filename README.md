@@ -73,3 +73,7 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 
 ## My passport (added Dec 2026)
 - passport.html: private on-phone record. Four stamps per unit (revised key points, explored the map, filled the map, practised the quiz; two stamps if maps are off), ranks Seeker (0-39%), Thinker (40-79%), Changemaker (80%+), and four effort badges. Reads existing keys (hve_p, hve_mm, hve_g, hve_today). Sends nothing, carries no marks.
+
+## Offline copy and notes (added Dec 2026)
+- sw.js saves a small core on the first visit; the "Save for offline" button on the home page saves all pages (about 0.4 MB, no PDFs). Online, students always get the latest files. New page or script: add its name to PACK_FILES in sw.js.
+- offline.js shows "You said, we did" (fill `youSaid` in site-config.js) and a welcome-back line after 3 days away. Nothing is sent.

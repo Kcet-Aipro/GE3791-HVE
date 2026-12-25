@@ -75,3 +75,6 @@
     if (a) send('drive', 'link');
   }, true);
 })();
+
+/* Offline copy: see sw.js */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
