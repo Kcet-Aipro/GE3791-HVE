@@ -1,6 +1,6 @@
 # GE3791 Human Values and Ethics: course site
 
-Live at https://karthi21c.github.io/GE3791-HVE/
+Live at https://kcet-aipro.github.io/GE3791-HVE/ (master copy). A mirror stays at https://karthi21c.github.io/GE3791-HVE/ and is kept identical; the site address is read from the page itself, so no file changes between copies.
 
 ## Files
 | File | Purpose |
