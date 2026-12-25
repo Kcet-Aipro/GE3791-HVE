@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Unit IV role-play</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--c:#14877c}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{display:none;color:var(--mut);font-size:.92em;margin-top:4px}body.t .ta{display:block}
+.safe{background:#fff7e0;color:#4a3b00;border-radius:10px;padding:10px 14px;font-size:16px}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}input[type=radio],input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--navy)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:70px;margin:4px 0}
+.fs b{display:block;margin-top:8px}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="story.html#e4">Campus story</a> · <a href="vote.html">Class vote</a></p>
+<h1 id="h"></h1>
+<div class="sub"><button type="button" id="tt" aria-pressed="false">தமிழ் on / off</button></div>
+<p id="intro"></p>
+<div class="safe" id="safe"></div>
+<div class="card"><h2 id="s1"></h2><div id="roles"></div></div>
+<div class="card"><h2 id="s2"></h2><p class="sub" id="f2"></p><textarea id="a2" aria-label="Your role"></textarea></div>
+<div class="card"><h2 id="s3"></h2><p class="sub" id="f3"></p><div class="fs" id="fs"></div></div>
+<div class="card"><h2 id="s4"></h2><div id="ck"></div></div>
+<div class="card"><h2 id="s5"></h2><p class="sub" id="f5"></p><textarea id="a5" aria-label="Reflection"></textarea></div>
+<p class="sub" id="pv"></p>
+<p><button type="button" id="clr">Clear my notes</button> <span class="sub" id="sv" aria-live="polite"></span></p>
+</main>
+<script src="roleplay-data.js?v=20261226a"></script>
+<script>
+(function(){
+var R=window.RP||{},K='hve_rp',tamil=false,S={role:'',a2:'',f:['','','',''],c:[],a5:''};
+try{tamil=localStorage.getItem('hve_vta')==='1'}catch(e){}
+try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s)S=Object.assign(S,s)}catch(e){}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(k){var r=R[k]||{en:k,ta:''};return esc(r.en)+'<span class="ta">'+esc(r.ta)+'</span>'}
+function put(id,k){document.getElementById(id).innerHTML=two(k)}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}document.getElementById('sv').textContent='Saved on this phone.'}
+function apply(){document.body.classList.toggle('t',tamil);document.getElementById('tt').setAttribute('aria-pressed',tamil)}
+put('h','Title');put('intro','Intro');put('safe','Safety note');put('s1','Step 1');put('s2','Step 2');put('f2','Step 2 frame');put('s3','Step 3');put('f3','Step 3 frame');put('s4','Step 4');put('s5','Step 5');put('f5','Step 5 frame');put('pv','Privacy line');
+var ROLES=['Role: Junior','Role: Senior','Role: Committee','Role: Friend','Role: Observer'];
+document.getElementById('roles').innerHTML=ROLES.map(function(k,i){return '<label><input type="radio" name="role" value="'+i+'"'+(S.role===String(i)?' checked':'')+'><span>'+two(k)+'</span></label>'}).join('');
+var steps=(R['Four steps']||{en:'',ta:''}),en=steps.en.split(' | '),ta=steps.ta.split(' | ');
+document.getElementById('fs').innerHTML=en.map(function(x,i){return '<b>'+esc(x)+'<span class="ta">'+esc(ta[i]||'')+'</span></b><textarea data-f="'+i+'" aria-label="Step '+(i+1)+'">'+esc(S.f[i]||'')+'</textarea>'}).join('');
+var CK=['Check 1','Check 2','Check 3','Check 4','Check 5','Check 6'];
+document.getElementById('ck').innerHTML=CK.map(function(k,i){return '<label><input type="checkbox" data-c="'+i+'"'+(S.c.indexOf(i)>=0?' checked':'')+'><span>'+two(k)+'</span></label>'}).join('');
+document.getElementById('a2').value=S.a2||'';document.getElementById('a5').value=S.a5||'';
+document.addEventListener('change',function(e){var t=e.target;if(t.name==='role'){S.role=t.value;save()}if(t.hasAttribute&&t.hasAttribute('data-c')){var i=+t.getAttribute('data-c'),p=S.c.indexOf(i);if(t.checked&&p<0)S.c.push(i);if(!t.checked&&p>=0)S.c.splice(p,1);save()}});
+document.addEventListener('input',function(e){var t=e.target;if(t.id==='a2'){S.a2=t.value;save()}else if(t.id==='a5'){S.a5=t.value;save()}else if(t.hasAttribute&&t.hasAttribute('data-f')){S.f[+t.getAttribute('data-f')]=t.value;save()}});
+document.getElementById('clr').onclick=function(){try{localStorage.removeItem(K)}catch(e){}S={role:'',a2:'',f:['','','',''],c:[],a5:''};[].forEach.call(document.querySelectorAll('textarea'),function(t){t.value=''});[].forEach.call(document.querySelectorAll('input'),function(i){i.checked=false});document.getElementById('sv').textContent='Cleared.'};
+document.getElementById('tt').onclick=function(){tamil=!tamil;try{localStorage.setItem('hve_vta',tamil?'1':'0')}catch(e){}apply()};
+apply();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+</body></html>

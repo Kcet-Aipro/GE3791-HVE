@@ -86,3 +86,6 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 
 ## Campus story (added Dec 2026)
 - story.html + story-data.js: five episodes on one fictional college campus, one per unit. Read, pause and think, then the syllabus idea is revealed. Listen in English and Tamil, Tamil on/off. Kept on the phone (hve_story); nothing is sent. Edit episodes in story-data.js.
+
+## Unit IV private role-play (added Dec 2026)
+- roleplay.html + roleplay-data.js: "The committee hearing", a fictional case. Choose a role, write what that person needs, think as the committee in four steps, tick what a fair process needs, reflect. Kept on the phone only (hve_rp) with a Clear my notes button and a safety note pointing to the Guidance and Counselling Cell. No marks, nothing sent. Linked from Episode 4 of the campus story.
