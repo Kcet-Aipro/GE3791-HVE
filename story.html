@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Campus story</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--u1:#c43d52;--u2:#2f7d46;--u3:#6a4c93;--u4:#14877c;--u5:#c98512}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:20px;margin:6px 0}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{display:none;color:var(--mut);font-size:.92em;margin-top:4px}body.t .ta{display:block}
+button,.btn{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--navy);color:#fff}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.tabs button{padding:6px 12px}.tabs .on{background:var(--c);color:#fff;border-color:var(--c)}
+.lens{border-left:6px solid var(--c);padding:10px 14px;border-radius:8px;background:var(--card);margin:10px 0}
+.tool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.nx{font-style:italic;color:var(--mut)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:64px}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="vote.html">Class vote</a> · <a href="passport.html">My passport</a></p>
+<h1>Campus story</h1>
+<p class="sub">One class, five units. All characters are fictional. Read the episode, pause and think, then see the syllabus idea behind it.<span class="ta">ஒரு வகுப்பு, ஐந்து units. எல்லாப் பாத்திரங்களும் கற்பனை. அத்தியாயத்தைப் படியுங்கள், நிறுத்தி யோசியுங்கள், பிறகு அதன் பின்னாலுள்ள பாடக் கருத்தைப் பாருங்கள்.</span></p>
+<div class="tool"><button type="button" id="tt" aria-pressed="false">தமிழ் on / off</button></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Episodes"></div>
+<div id="ep"></div>
+<details class="card"><summary><b>Who is who</b></summary><div id="cast"></div></details>
+</main>
+<script src="story-data.js?v=20261226a"></script>
+<script>
+(function(){
+var D=window.STORY||{eps:[],cast:[]},COL=['','--u1','--u2','--u3','--u4','--u5'],tamil=false,cur=1;
+try{tamil=localStorage.getItem('hve_vta')==='1'}catch(e){}
+var m=/#e(\d)/.exec(location.hash);if(m)cur=+m[1];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(en,ta){return esc(en)+'<span class="ta">'+esc(ta)+'</span>'}
+function apply(){document.body.classList.toggle('t',tamil);document.getElementById('tt').setAttribute('aria-pressed',tamil)}
+function say(text,lang){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(text);u.lang=lang;var vs=speechSynthesis.getVoices().filter(function(v){return v.lang===lang||v.lang.replace('_','-')===lang});if(vs[0])u.voice=vs[0];u.rate=.92;speechSynthesis.speak(u)}catch(e){}}
+function tabs(){document.getElementById('tabs').innerHTML=D.eps.map(function(e){return '<button type="button" role="tab" data-u="'+e.u+'" style="--c:var('+COL[e.u]+')" class="'+(e.u===cur?'on':'')+'" aria-selected="'+(e.u===cur)+'">Unit '+e.u+'</button>'}).join('');
+ [].forEach.call(document.querySelectorAll('#tabs button'),function(b){b.onclick=function(){cur=+b.getAttribute('data-u');history.replaceState(null,'','#e'+cur);show()}})}
+function show(){var e=D.eps.filter(function(x){return x.u===cur})[0];if(!e)return;tabs();var step=0,c='var('+COL[cur]+')';
+ var h='<div class="card" style="border-top:6px solid '+c+';--c:'+c+'"><h2>'+two(e.t,e.ta)+'</h2><div class="tool"><button type="button" id="ls">🔊 Listen (English)</button><button type="button" id="lt">🔊 Listen (Tamil)</button></div><p>'+two(e.s,e.sta)+'</p>'+
+ '<div id="pz"><p><b>Pause and think</b></p><p>'+two(e.q,e.qta)+'</p><p><button type="button" class="p" id="sh">I have thought. Show the syllabus idea</button></p></div><div id="rv" hidden><div class="lens" style="--c:'+c+'"><b>Syllabus idea</b><br>'+two(e.l,e.lta)+'</div><p class="nx">'+two(e.n,e.nta)+'</p>'+(cur<5?'<p><button type="button" class="p" id="nxt">Next episode →</button></p>':'')+'</div></div>';
+ document.getElementById('ep').innerHTML=h;
+ document.getElementById('ls').onclick=function(){say(e.t+'. '+e.s,'en-IN')};
+ document.getElementById('lt').onclick=function(){say(e.ta+'. '+e.sta,'ta-IN')};
+ document.getElementById('sh').onclick=function(){document.getElementById('rv').hidden=false;document.getElementById('pz').querySelector('button').hidden=true;try{var R=JSON.parse(localStorage.getItem('hve_story')||'{}');R[cur]=1;localStorage.setItem('hve_story',JSON.stringify(R))}catch(x){}};
+ var nx=document.getElementById('nxt');if(nx)nx.onclick=function(){cur++;history.replaceState(null,'','#e'+cur);show();window.scrollTo(0,0)}}
+document.getElementById('cast').innerHTML=D.cast.map(function(c){return '<p style="margin:6px 0">'+two(c.en,c.ta)+'</p>'}).join('');
+document.getElementById('tt').onclick=function(){tamil=!tamil;try{localStorage.setItem('hve_vta',tamil?'1':'0')}catch(e){}apply()};
+window.addEventListener('hashchange',function(){var m=/#e(\d)/.exec(location.hash);if(m&&+m[1]!==cur&&+m[1]>=1&&+m[1]<=5){cur=+m[1];show()}});
+apply();show();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+</body></html>

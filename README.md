@@ -83,3 +83,6 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 
 ## After class: exit ticket and Last week's 3 (added Dec 2026)
 - ticket.html: a 60-second exit ticket (how sure, one clear idea, one unclear, one check question from the practice bank) and "Last week's 3" (three questions from units the student has met, chosen by calendar week, no marks). Kept on the phone in hve_exit and hve_l3; nothing is sent. "Copy for my teacher" shares the text if the student wishes. Passport gains the Reflector badge after three tickets. On Fridays the home card links to this page.
+
+## Campus story (added Dec 2026)
+- story.html + story-data.js: five episodes on one fictional college campus, one per unit. Read, pause and think, then the syllabus idea is revealed. Listen in English and Tamil, Tamil on/off. Kept on the phone (hve_story); nothing is sent. Edit episodes in story-data.js.
