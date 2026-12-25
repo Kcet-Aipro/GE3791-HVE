@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Class vote</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--u1:#c43d52;--u2:#2f7d46;--u3:#6a4c93;--u4:#14877c;--u5:#c98512}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:20px;margin:6px 0}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{display:none;color:var(--mut);font-size:.92em;margin-top:2px}body.t .ta{display:block}
+button,.btn{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--navy);color:#fff}button:disabled{opacity:.4}
+.list a{display:block;padding:10px 12px;border-left:6px solid var(--c);margin:8px 0;background:var(--card);border-radius:8px;text-decoration:none;color:var(--ink);border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.opt{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;padding:10px;border:2px solid var(--line);border-radius:12px;margin:10px 0}
+.lt{width:38px;height:38px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700}
+.cnt{display:flex;gap:6px;align-items:center}.cnt b{min-width:30px;text-align:center;font-size:1.3em}.cnt button{padding:4px 12px}
+.bars .r{display:grid;grid-template-columns:34px 1fr;gap:8px;align-items:center;margin:6px 0}.bars .tr{height:22px;background:var(--line);border-radius:6px;overflow:hidden;margin:2px 0}.bars .tr i{display:block;height:100%}.v1{background:#8aa2cf}.v2{background:var(--navy)}
+.lens{border-left:6px solid var(--navy);background:var(--card);padding:10px 14px;border-radius:8px}
+.steps{display:flex;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--mut);margin:6px 0}.steps span{padding:3px 9px;border-radius:999px;border:1px solid var(--line)}.steps .on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pv{background:#fff7e0;color:#4a3b00;border-radius:8px;padding:8px 12px;font-size:15px;margin:8px 0}
+.big main{font-size:1.35em}.big .lt{width:48px;height:48px}
+.tool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="passport.html">My passport</a> · <a href="revision.html">Exam revision</a></p>
+<h1>Class vote on a dilemma</h1>
+<div class="tool"><button type="button" id="tbt" aria-pressed="false">தமிழ் on / off</button><button type="button" id="tbig" aria-pressed="false">Big text for the projector</button></div>
+<div id="app"></div>
+<p class="sub">No right answer to pick. Give reasons, listen, then see what changed. Counts are kept only on this screen and are never sent anywhere.<span class="ta">சரியான விடை தேர்வு இல்லை. காரணம் சொல்லுங்கள், கேளுங்கள், பிறகு என்ன மாறியது என்று பாருங்கள். எண்ணிக்கை இந்தத் திரையில் மட்டும்.</span></p>
+</main>
+<script src="vote-data.js?v=20261225a"></script>
+<script src="site-config.js?v=20261225a"></script>
+<script>
+(function(){
+var V=window.VOTE||[],NAME=['','Democratic Values','Secular Values','Scientific Values','Social Ethics','Scientific Ethics'],COL=['','--u1','--u2','--u3','--u4','--u5'],app=document.getElementById('app'),LET='ABC';
+var tamil=false,big=false;try{tamil=localStorage.getItem('hve_vta')==='1'}catch(e){}
+var cur=null,step=0,v1=[0,0,0],v2=[0,0,0],timer=null,left=60;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(en,ta){return esc(en)+'<span class="ta">'+esc(ta)+'</span>'}
+function apply(){document.body.classList.toggle('t',tamil);document.body.classList.toggle('big',big);document.getElementById('tbt').setAttribute('aria-pressed',tamil);document.getElementById('tbig').setAttribute('aria-pressed',big)}
+function list(){stop();cur=null;var h='<p class="sub">Choose a dilemma. Each one is built on a syllabus idea from the concept maps.</p><div class="list">';
+ V.forEach(function(d){h+='<a href="#d'+d.id+'" style="--c:var('+COL[d.u]+')"><b>Unit '+d.u+'</b> · '+esc(NAME[d.u])+'<br>'+two(d.t,d.ta)+'</a>'});
+ app.innerHTML=h+'</div>'}
+function open(id){cur=V.filter(function(d){return d.id===id})[0];if(!cur)return list();step=0;v1=[0,0,0];v2=[0,0,0];stop();draw()}
+var STEPS=['1 Read','2 Vote','3 Talk','4 Vote again','5 See'];
+function draw(){var d=cur,h='<div class="steps">'+STEPS.map(function(s,i){return '<span class="'+(i===step?'on':'')+'">'+s+'</span>'}).join('')+'</div>';
+ h+='<div class="card" style="border-top:6px solid var('+COL[d.u]+')"><div class="sub">Unit '+d.u+' · '+esc(NAME[d.u])+'</div><h2>'+two(d.t,d.ta)+'</h2><p>'+two(d.s,d.sta)+'</p>';
+ if(d.priv&&step>=1&&step<=3)h+='<div class="pv">Private vote for this one: everyone closes their eyes before showing hands. No one watches others vote. No names, no comments about individuals.</div>';
+ if(step>=1&&step<=3){var arr=step===1?v1:v2,live=step===1||step===3;
+  d.o.forEach(function(o,i){h+='<div class="opt"><span class="lt">'+LET[i]+'</span><div>'+two(o.en,o.ta)+'</div>'+(live?'<div class="cnt"><button type="button" data-m="'+i+'" aria-label="minus '+LET[i]+'">−</button><b>'+arr[i]+'</b><button type="button" data-p="'+i+'" aria-label="plus '+LET[i]+'">+</button></div>':'')+'</div>'});
+  if(step===1)h+='<p class="sub">Show hands for A, B or C. Tap + to count. You may pass.<span class="ta">A, B அல்லது C-க்குக் கை உயர்த்துங்கள். + அழுத்தி எண்ணுங்கள்.</span></p>';
+  if(step===2)h+='<div class="card"><b>Talk for one minute.</b> Give one reason for your choice, then listen to a different one. <span class="ta">ஒரு நிமிடம் பேசுங்கள்: உங்கள் தேர்வுக்கு ஒரு காரணம் சொல்லி, வேறு காரணத்தைக் கேளுங்கள்.</span><p><button type="button" id="tm">Start 60 s</button> <b id="tl">'+left+'</b> s</p><p class="sub">Think about: '+two(d.q,d.qta)+'</p></div>';
+  if(step===3)h+='<p class="sub">Vote again. Some may change their mind. That is learning, not weakness.<span class="ta">மீண்டும் வாக்களியுங்கள். மனம் மாறினால் அது கற்றல், பலவீனம் அல்ல.</span></p>'}
+ if(step===4){var t1=sum(v1),t2=sum(v2);h+='<div class="bars">';d.o.forEach(function(o,i){var a=t1?Math.round(v1[i]/t1*100):0,b=t2?Math.round(v2[i]/t2*100):0;h+='<div class="r"><span class="lt">'+LET[i]+'</span><div><div class="tr"><i class="v1" style="width:'+a+'%"></i></div><div class="tr"><i class="v2" style="width:'+b+'%"></i></div><span class="sub">Before '+a+'% · After '+b+'%</span></div></div>'});
+  h+='</div><p class="sub">Light bar: first vote. Dark bar: second vote.'+(t1||t2?'':' (No votes were counted.)')+'</p><div class="lens"><b>What the syllabus idea says</b><br>'+two(d.l,d.lta)+'</div><p class="sub">Ask the class: '+two(d.q,d.qta)+'</p>'}
+ h+='</div><div class="tool"><button type="button" id="bk"'+(step===0?' disabled':'')+'>← Back</button><button type="button" class="p" id="nx">'+(step===4?'Choose another':'Next →')+'</button><a class="btn" href="#">All dilemmas</a></div>';
+ app.innerHTML=h;
+ [].forEach.call(app.querySelectorAll('[data-p],[data-m]'),function(b){b.onclick=function(){var arr=step===1?v1:v2,i=+(b.getAttribute('data-p')||b.getAttribute('data-m'));arr[i]=Math.max(0,arr[i]+(b.hasAttribute('data-p')?1:-1));draw()}});
+ var tm=document.getElementById('tm');if(tm)tm.onclick=function(){stop();left=60;timer=setInterval(function(){left--;var e=document.getElementById('tl');if(e)e.textContent=left;if(left<=0)stop()},1000)};
+ document.getElementById('bk').onclick=function(){stop();step=Math.max(0,step-1);draw()};
+ document.getElementById('nx').onclick=function(){stop();if(step===4){location.hash='';return}step++;if(step===2)left=60;draw()}}
+function sum(a){return a[0]+a[1]+a[2]}
+function stop(){if(timer){clearInterval(timer);timer=null}}
+function route(){var m=/^#d(\d+)$/.exec(location.hash);m?open(+m[1]):list()}
+window.addEventListener('hashchange',route);
+document.addEventListener('keydown',function(e){if(!cur)return;if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();document.getElementById('nx').click()}else if(e.key==='ArrowLeft'){document.getElementById('bk').click()}else if((step===1||step===3)&&'123'.indexOf(e.key)>=0&&e.key){var b=app.querySelector('[data-p="'+(+e.key-1)+'"]');if(b)b.click()}});
+document.getElementById('tbt').onclick=function(){tamil=!tamil;try{localStorage.setItem('hve_vta',tamil?'1':'0')}catch(e){}apply()};
+document.getElementById('tbig').onclick=function(){big=!big;apply()};
+apply();route();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+</body></html>

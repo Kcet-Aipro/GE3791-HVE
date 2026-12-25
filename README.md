@@ -77,3 +77,6 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 ## Offline copy and notes (added Dec 2026)
 - sw.js saves a small core on the first visit; the "Save for offline" button on the home page saves all pages (about 0.4 MB, no PDFs). Online, students always get the latest files. New page or script: add its name to PACK_FILES in sw.js.
 - offline.js shows "You said, we did" (fill `youSaid` in site-config.js) and a welcome-back line after 3 days away. Nothing is sent.
+
+## Class vote on dilemmas (added Dec 2026)
+- vote.html + vote-data.js: ten dilemmas (two per unit) for the projector or a phone. Read, vote with hand counters, talk for 60 seconds, vote again, then a before/after chart and the syllabus idea. Counts stay on the screen, nothing is sent. Unit IV dilemmas use an eyes-closed vote. Add a dilemma by adding a block to vote-data.js (new id, never reuse). Tamil on/off and big-text buttons are on the page.
