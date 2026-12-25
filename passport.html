@@ -52,7 +52,7 @@ document.getElementById('rank').innerHTML='<span class="sub" style="color:#dbe5f
 var days=(T.days||[]).slice().sort(),run=1,best=days.length?1:0;
 for(var i=1;i<days.length;i++){var a=new Date(days[i-1]),b=new Date(days[i]);run=Math.round((b-a)/864e5)===1?run+1:1;if(run>best)best=run}
 var allUnits=perUnit.every(function(n){return n>0});
-var B=[[got>0,'🌱 First step','Earned your first stamp'],[best>=3,'🔥 3-day streak','Three days in a row with Today\'s 10 minutes'],[mapsOn&&seenAll.filter(function(k){return /^u\dn\d+$/.test(k)}).length>=40,'🧭 Explorer','Opened 40 map words'],[allUnits,'🎯 All-rounder','A stamp in every unit']];
+var B=[[got>0,'🌱 First step','Earned your first stamp'],[best>=3,'🔥 3-day streak','Three days in a row with Today\'s 10 minutes'],[mapsOn&&seenAll.filter(function(k){return /^u\dn\d+$/.test(k)}).length>=40,'🧭 Explorer','Opened 40 map words'],[allUnits,'🎯 All-rounder','A stamp in every unit'],[(function(){try{return JSON.parse(localStorage.getItem('hve_exit')||'[]').length>=3}catch(e){return false}})(),'📝 Reflector','Wrote three exit tickets']];
 document.getElementById('badges').innerHTML=B.map(function(x){return '<div class="b'+(x[0]?' on':'')+'"><b>'+x[1]+'</b><br>'+x[2]+(x[0]?'':' (not yet)')+'</div>'}).join('');
 try{window.hveTrack&&hveTrack('view','passport')}catch(e){}
 })();

@@ -80,3 +80,6 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 
 ## Class vote on dilemmas (added Dec 2026)
 - vote.html + vote-data.js: ten dilemmas (two per unit) for the projector or a phone. Read, vote with hand counters, talk for 60 seconds, vote again, then a before/after chart and the syllabus idea. Counts stay on the screen, nothing is sent. Unit IV dilemmas use an eyes-closed vote. Add a dilemma by adding a block to vote-data.js (new id, never reuse). Tamil on/off and big-text buttons are on the page.
+
+## After class: exit ticket and Last week's 3 (added Dec 2026)
+- ticket.html: a 60-second exit ticket (how sure, one clear idea, one unclear, one check question from the practice bank) and "Last week's 3" (three questions from units the student has met, chosen by calendar week, no marks). Kept on the phone in hve_exit and hve_l3; nothing is sent. "Copy for my teacher" shares the text if the student wishes. Passport gains the Reflector badge after three tickets. On Fridays the home card links to this page.
