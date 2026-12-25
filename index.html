@@ -30,14 +30,15 @@
 </nav>
 <script>document.addEventListener("DOMContentLoaded",function(){try{if(window.SITE&&SITE.maps===true)document.getElementById("mapnav").hidden=false}catch(e){}})</script>
 <main>
+<section id="cohortbanner" class="exam" hidden aria-live="polite"></section>
 <section class="hero" aria-labelledby="h1">
-  <p class="crumb">B.E. Mechanical Engineering, Semester VII, 2026–2027</p>
+  <p class="crumb" id="crumb">B.E. Mechanical Engineering, Semester VII, 2026–2027</p>
   <h1 id="h1">GE3791 Human Values and Ethics</h1>
   <p class="lede">How democratic, secular and scientific values guide the way we live, work and decide, and how to put them into practice. Two credits, 30 syllabus periods, with one extra practice period in every unit.</p>
   <div class="strip" role="navigation" aria-label="Units"><a class="seg u1" href="#unit-1"><b>Unit 1</b><span>Democratic Values</span></a><a class="seg u2" href="#unit-2"><b>Unit 2</b><span>Secular Values</span></a><a class="seg u3" href="#unit-3"><b>Unit 3</b><span>Scientific Values</span></a><a class="seg u4" href="#unit-4"><b>Unit 4</b><span>Social Ethics</span></a><a class="seg u5" href="#unit-5"><b>Unit 5</b><span>Scientific Ethics</span></a></div>
 </section>
 
-<section class="exam" aria-labelledby="exam-h">
+<section class="exam" id="examsec" aria-labelledby="exam-h">
   <h2 id="exam-h">End-semester examination</h2>
   <p class="cd" id="exam-cd">18 November 2026, forenoon (FN)</p>
   <p>Revise in three days: two units a day, then a full revision. Key points, Tamil and English terms and practice questions for every unit are ready.</p>
@@ -54,8 +55,8 @@
     <div><dt>Regulation</dt><dd>Anna University, 2021</dd></div>
     <div><dt>L-T-P-C</dt><dd>2-0-0-2</dd></div>
     <div><dt>Periods</dt><dd>35 (30 syllabus and 5 practice)</dd></div>
-    <div><dt>Lecture days</dt><dd>Monday, Wednesday, Friday</dd></div>
-    <div><dt>Teaching dates</dt><dd>01 Jul 2026 to 05 Oct 2026</dd></div>
+    <div><dt>Lecture days</dt><dd id="ex-days">Monday, Wednesday, Friday</dd></div>
+    <div><dt>Teaching dates</dt><dd id="ex-teach">01 Jul 2026 to 05 Oct 2026</dd></div>
     <div><dt>End-semester exam</dt><dd id="ex-fact">18 Nov 2026, FN</dd></div>
   </dl>
 
@@ -108,7 +109,7 @@
 
 <section id="schedule" class="block">
   <h2>Weekly schedule</h2>
-  <p class="wide">Lectures are on Monday, Wednesday and Friday from 01 Jul 2026. Two weeks are kept for monthly assessments: 10–16 Aug and 14–20 Sep. Gandhi Jayanti (Friday 02 Oct) is a holiday.</p>
+  <p class="wide" id="sch-intro">Lectures are on Monday, Wednesday and Friday from 01 Jul 2026. Two weeks are kept for monthly assessments: 10–16 Aug and 14–20 Sep. Gandhi Jayanti (Friday 02 Oct) is a holiday.</p>
   <div class="filter" role="group" aria-label="Show unit">
     <button type="button" class="on" data-f="all">All units</button>
     <button type="button" data-f="1" class="u1">Unit 1</button><button type="button" data-f="2" class="u2">Unit 2</button><button type="button" data-f="3" class="u3">Unit 3</button><button type="button" data-f="4" class="u4">Unit 4</button><button type="button" data-f="5" class="u5">Unit 5</button>
@@ -183,7 +184,7 @@
 <tr class="lec u5" data-unit="5"><td class="d" data-label="Date"><span class="dd">05 Oct</span><span class="dw">Mon</span></td><td data-label="Topic"><strong>Unit V scaffolding period: course recap, confidence building and participation</strong><span class="un">Unit 5: Scientific Ethics</span><span class="tag scaf">Practice period, no marks</span><span class="tag asg">Assignment set</span></td><td data-label="In class"><p>Group showcase of integrating mini-projects with peer feedback; AI mock quiz across all units</p><p class="sup"><em>Support:</em> Revision map of all five units; answer-writing frame; ungraded practice before the exam</p><p class="asg-text"><strong>Assignment:</strong> Integrating mini-project: group presentation on one scientific invention covering benefits, risks of misuse and the responsibility of scientists, drawing on the Oppenheimer case. [CO4 | K3, stretch K5]</p></td><td class="co" data-label="Outcome">CO4 (K3), project stretch K5</td></tr>
 </tbody>
   </table></div>
-  <p class="note">Teaching for this course ended on 05 Oct 2026. For the end-semester examination, use the <a href="revision.html">exam revision page</a>.</p>
+  <p class="note" id="sch-end">Teaching for this course ended on 05 Oct 2026. For the end-semester examination, use the <a href="revision.html">exam revision page</a>.</p>
 </section>
 
 <section id="assessment" class="block">
@@ -194,7 +195,7 @@
     <tbody>
       <tr><th scope="row">Practice quizzes and answer drills</th><td>Short ungraded quizzes and four-sentence answers, with instant feedback. They show you where to improve and carry no marks.</td><td>Last period of every unit</td></tr>
       <tr><th scope="row">Unit assignments</th><td>One written task per unit, linked to a course outcome (see below).</td><td>Set in each unit's practice period</td></tr>
-      <tr><th scope="row">Monthly assessments</th><td>Assessment on the units covered so far.</td><td>10–16 Aug and 14–20 Sep</td></tr>
+      <tr><th scope="row">Monthly assessments</th><td>Assessment on the units covered so far.</td><td id="asm-monthly">10–16 Aug and 14–20 Sep</td></tr>
       <tr><th scope="row">Internal assessment tests and model examination</th><td>Held by the college as per the Anna University academic calendar.</td><td>Announced by the college</td></tr>
       <tr><th scope="row">End-semester examination</th><td>Conducted by Anna University under Regulation 2021.</td><td id="ex-asm">18 Nov 2026, forenoon (FN)</td></tr>
     </tbody>
@@ -222,7 +223,7 @@
   <p>Affiliated to Anna University &middot; <span style="white-space:nowrap">Last updated: <span id="upd">10 Nov 2026</span></span></p>
   <p class="ack" style="margin:16px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);max-width:548px;font-size:14px;line-height:1.6"><strong>Acknowledgement.</strong> With sincere thanks to the Vicharanashala Lab for Education Design (VLED), IIT Ropar, for continuously empowering us through training under the Malaviya Mission Teacher Training Programme (MMTTP).</p>
 </footer>
-<script src="site-config.js?v=20261111b"></script>
+<script src="site-config.js?v=20261225a"></script>
 <script src="today.js?v=20261115a" defer></script>
 <script src="track.js?v=20261111b"></script>
 <script>
@@ -234,6 +235,25 @@
   function set(id, t) { var e = document.getElementById(id); if (e) e.textContent = t; }
   set('exam-cd', d > 1 ? base + ' · ' + d + ' days to go' : d === 1 ? base + ' · tomorrow' : d === 0 ? 'Exam today (' + S.examSession + '). All the best!' : base);
   set('ex-fact', base); set('ex-asm', base); set('upd', S.updated);
+  /* cohort text from site-config.js */
+  if (S.semesterLine) set('crumb', S.semesterLine);
+  if (S.teachLabel) set('ex-teach', S.teachLabel);
+  if (S.lectureDays) set('ex-days', S.lectureDays.replace(/ and /, ', '));
+  if (S.assessWeeks) set('asm-monthly', S.assessWeeks);
+  if (S.teachLabel && S.lectureDays && S.assessWeeks) set('sch-intro', 'Lectures are on ' + S.lectureDays + ' from ' + S.teachLabel.split(' to ')[0] + '. Two weeks are kept for monthly assessments: ' + S.assessWeeks + '.' + (S.holidayNote ? ' ' + S.holidayNote : ''));
+  var iso = function (s) { var q = String(s || '').split('-').map(Number); return q.length === 3 ? new Date(q[0], q[1] - 1, q[2]) : null; };
+  var t0 = new Date(new Date().setHours(0, 0, 0, 0)), ts = iso(S.teachStart), te = iso(S.teachEnd);
+  var endEl = document.getElementById('sch-end');
+  if (endEl) { if (te && t0 > te) endEl.textContent = 'Teaching for this course ended on ' + S.teachLabel.split(' to ')[1] + '. For the end-semester examination, use the exam revision page.'; else endEl.hidden = true; }
+  /* banner between cohorts: before classes start, or after the exam */
+  var b = document.getElementById('cohortbanner'), links = '<div class="go"><a href="revision.html">Revision</a><a href="practice.html">Practice quiz</a><a href="quiz.html">Case quiz</a>' + (S.maps === true ? '<a href="mindmap.html">Concept maps</a>' : '') + '</div>';
+  if (b && d < 0) {
+    b.innerHTML = '<h2>This course has finished for the ' + S.cohort + ' cohort</h2><p>The next cohort begins in ' + (S.nextCohort || 'the next semester') + '. You can still use the revision pages, quizzes and concept maps below.</p>' + links;
+    b.hidden = false; var ex = document.getElementById('examsec'); if (ex) ex.hidden = true;
+  } else if (b && ts && t0 < ts) {
+    b.innerHTML = '<h2>Classes begin on ' + S.teachLabel.split(' to ')[0] + '</h2><p>Look around the course, then come back on the first day. The ' + S.cohort + ' cohort starts here.</p>' + links;
+    b.hidden = false;
+  }
 })();
 </script>
 <script>

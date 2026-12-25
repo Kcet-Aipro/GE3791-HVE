@@ -1,6 +1,6 @@
 # GE3791 Human Values and Ethics: course site
 
-Live at https://kcet-aipro.github.io/GE3791-HVE/ (master copy). A mirror stays at https://karthi21c.github.io/GE3791-HVE/ and is kept identical; the site address is read from the page itself, so no file changes between copies.
+Live at https://karthi21c.github.io/GE3791-HVE/
 
 ## Files
 | File | Purpose |
@@ -17,7 +17,7 @@ Live at https://kcet-aipro.github.io/GE3791-HVE/ (master copy). A mirror stays a
 | `style.css`, `assets/` | Look and logo |
 
 ## Each new cohort (about 30 minutes)
-1. **Settings**: open `site-config.js`. Change `cohort`, `examDate` (yyyy-mm-dd), `examLabel`, `examSession`, `updated`. The banners, the exam row in the assessment table and the countdown all update by themselves.
+1. **Settings**: open `site-config.js`. Change `cohort`, `semesterLine`, `teachStart`, `teachEnd`, `teachLabel`, `lectureDays`, `assessWeeks`, `holidayNote`, `nextCohort`, `examDate` (yyyy-mm-dd), `examLabel`, `examSession`, `updated`. The home page text, the banners (before classes start and after the exam), the exam row in the assessment table and the countdown all update. The site address is read from the page itself and needs no edit.
 2. **New paper**: when the university paper is out, open `past-papers.js`, copy the last block in `PAPERS`, change the name and code, and type in the questions. Set `u` to the unit number(s). Then update the `REPEATS` list at the bottom, and review `key-answers.js` so the outlines still match what the papers ask.
 3. **Schedule**: the 35-period schedule in `index.html` and the assignment dates are fixed to the 2026 calendar. For a new cohort, regenerate them from the course-plan workbook with the new start date and holidays, and replace the schedule rows. Also change "Teaching dates", the assessment weeks and the "Set on" dates.
 4. **Agent**: in the CA Register, clear last year's rows in `Agent_Tasks`, `Agent_PINs` and `Agent_Log`, update `Agent_FAQ`, then run Class agent > Make student PINs. Use a fresh roster and Attendance sheet for the new class.

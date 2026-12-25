@@ -5,6 +5,14 @@ window.SITE = {
   examDate: "2026-11-18",          // yyyy-mm-dd
   examLabel: "18 November 2026",
   examSession: "FN",
+  semesterLine: "B.E. Mechanical Engineering, Semester VII, 2026–2027",
+  teachStart: "2026-07-01",        // yyyy-mm-dd, first lecture
+  teachEnd: "2026-10-05",          // yyyy-mm-dd, last lecture
+  teachLabel: "01 Jul 2026 to 05 Oct 2026",
+  lectureDays: "Monday, Wednesday and Friday",
+  assessWeeks: "10–16 Aug and 14–20 Sep",
+  holidayNote: "Gandhi Jayanti (Friday 02 Oct) is a holiday.",
+  nextCohort: "July 2027",         // shown in the banner between cohorts
   updated: "10 Nov 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch
   maps: true,                     // set true to show the Concept Maps tab (after the content is approved)
