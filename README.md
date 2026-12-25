@@ -89,3 +89,7 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 
 ## Unit IV private role-play (added Dec 2026)
 - roleplay.html + roleplay-data.js: "The committee hearing", a fictional case. Choose a role, write what that person needs, think as the committee in four steps, tick what a fair process needs, reflect. Kept on the phone only (hve_rp) with a Clear my notes button and a safety note pointing to the Guidance and Counselling Cell. No marks, nothing sent. Linked from Episode 4 of the campus story.
+
+## Grouped menu and unit openers (added Dec 2026)
+- The home menu is grouped into Course, Learn, Practise and Exam drop-downs plus My passport. Add a page by adding a link inside the matching group in index.html.
+- openers.js + openers-data.js show the approved golden circle opener (hook, why, how, what, remember, reflect, English and Tamil) inside each unit card. Switch off with `openers: false` in site-config.js.

@@ -16,6 +16,7 @@ window.SITE = {
   nextCohort: "July 2027",         // shown in the banner between cohorts
   updated: "10 Nov 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch
+  openers: true,                  // set true to show the golden circle opener (why, how, what) inside each unit card
   maps: true,                     // set true to show the Concept Maps tab (after the content is approved)
   analytics: {                     // anonymous usage counting; leave blank to switch off
     endpoint: "https://script.google.com/macros/s/AKfycbx_z1HNnk7TNlydstY3ZV54H9-Et5BqhD4vHFDTIJULgHJoA9qQdqnFmaUv-VDqZLOvdw/exec",                  // the same web app URL used in agent.html
