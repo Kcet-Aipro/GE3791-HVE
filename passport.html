@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 My passport</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--u1:#c43d52;--u2:#2f7d46;--u3:#6a4c93;--u4:#14877c;--u5:#c98512}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:18px;color:var(--navy);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:14px}.ta{display:block;color:var(--mut);font-size:15px}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.rank{background:var(--navy);color:#fff;border-radius:12px;padding:16px;text-align:center}.rank b{font-size:26px;display:block}.rank .ta{color:#dbe5f7}
+.bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#fff;border-radius:999px}
+.row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
+.st{display:flex;gap:6px;flex-wrap:wrap}.s{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--mut)}.s.on{color:#fff;border-color:transparent}
+.bd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.b{border:1px dashed var(--line);border-radius:10px;padding:8px;font-size:15px;color:var(--mut)}.b.on{border:2px solid var(--navy);color:var(--ink);background:var(--card)}
+.key{font-size:14px;color:var(--mut)}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="revision.html">Exam revision</a> · <a href="practice.html">Practice quiz</a></p>
+<h1>My passport</h1>
+<div class="rank" id="rank" aria-live="polite"></div>
+<div class="card"><h2>Stamps by unit</h2><div id="units"></div>
+<p class="key" id="key"></p></div>
+<div class="card"><h2>My badges</h2><div class="bd" id="badges"></div><p class="sub">Badges reward steady effort, not only high scores.<span class="ta">மதிப்பெண் மட்டுமல்ல, தொடர்ந்து முயற்சி செய்வதற்கே பேட்ஜ்.</span></p></div>
+<div class="card sub">Private. Everything is counted on this phone only. No names, no marks, no ranking against others. It cannot change your marks.<span class="ta">இது உங்கள் போனில் மட்டும். மதிப்பெண்ணில் எந்த மாற்றமும் இல்லை.</span></div>
+</main>
+<script src="site-config.js?v=20261225a"></script>
+<script>
+(function(){
+var S=window.SITE||{},mapsOn=S.maps===true;
+function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
+var P=rd('hve_p')||{},M=rd('hve_mm')||{},G=rd('hve_g')||{},T=rd('hve_today')||{};
+var NAME=['Democratic Values','Secular Values','Scientific Values','Social Ethics','Scientific Ethics'],WORDS=[17,17,15,20,16],COL=['u1','u2','u3','u4','u5'];
+var seenAll=Object.keys(M.seen||{});
+var stamps=[['📖','Revised key points'],['🗺️','Explored the map'],['✍️','Filled the map'],['❓','Practised the quiz']];
+if(!mapsOn)stamps=[stamps[0],stamps[3]];
+var total=0,got=0,perUnit=[],units='';
+for(var u=1;u<=5;u++){
+  var seen=seenAll.filter(function(k){return k.indexOf('u'+u+'n')===0}).length;
+  var h=(G.h&&G.h[u])||[0,0];
+  var flags={0:!!P['u'+u],1:seen>=Math.ceil(WORDS[u-1]/2),2:M.best&&M.best[u]!=null,3:h[1]>0};
+  var set=mapsOn?[flags[0],flags[1],flags[2],flags[3]]:[flags[0],flags[3]];
+  var n=set.filter(Boolean).length;total+=set.length;got+=n;perUnit.push(n);
+  units+='<div class="row"><div><b>Unit '+u+'</b> '+NAME[u-1]+'</div><div class="st">'+set.map(function(on,i){return '<span class="s'+(on?' on':'')+'" style="'+(on?'background:var(--'+COL[u-1]+')':'')+'" title="'+stamps[i][1]+'" aria-label="'+stamps[i][1]+(on?' done':' not yet')+'">'+(on?stamps[i][0]:'·')+'</span>'}).join('')+'</div></div>';
+}
+document.getElementById('units').innerHTML=units;
+document.getElementById('key').textContent='Stamps: '+stamps.map(function(s){return s[0]+' '+s[1]}).join(' · ')+'. The map stamp needs half of the unit\'s words opened.';
+var pc=total?got/total:0,r=pc>=.8?['Changemaker','மாற்றத்தை உருவாக்குபவர்']:pc>=.4?['Thinker','சிந்தனையாளர்']:['Seeker','தேடுபவர்'];
+var nxt=pc>=.8?'You have reached the top rank. Keep helping others.':pc>=.4?(Math.ceil(.8*total)-got)+' more stamps to Changemaker.':(Math.ceil(.4*total)-got)+' more stamps to Thinker.';
+document.getElementById('rank').innerHTML='<span class="sub" style="color:#dbe5f7">My rank</span><b>'+r[0]+'</b><span class="ta">'+r[1]+'</span><div class="bar" aria-hidden="true"><i style="width:'+Math.round(pc*100)+'%"></i></div>'+got+' of '+total+' stamps · '+nxt;
+/* badges */
+var days=(T.days||[]).slice().sort(),run=1,best=days.length?1:0;
+for(var i=1;i<days.length;i++){var a=new Date(days[i-1]),b=new Date(days[i]);run=Math.round((b-a)/864e5)===1?run+1:1;if(run>best)best=run}
+var allUnits=perUnit.every(function(n){return n>0});
+var B=[[got>0,'🌱 First step','Earned your first stamp'],[best>=3,'🔥 3-day streak','Three days in a row with Today\'s 10 minutes'],[mapsOn&&seenAll.filter(function(k){return /^u\dn\d+$/.test(k)}).length>=40,'🧭 Explorer','Opened 40 map words'],[allUnits,'🎯 All-rounder','A stamp in every unit']];
+document.getElementById('badges').innerHTML=B.map(function(x){return '<div class="b'+(x[0]?' on':'')+'"><b>'+x[1]+'</b><br>'+x[2]+(x[0]?'':' (not yet)')+'</div>'}).join('');
+try{window.hveTrack&&hveTrack('view','passport')}catch(e){}
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+</body></html>

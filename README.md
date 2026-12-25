@@ -70,3 +70,6 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 - Printable PDFs are in maps/ (answer map and blank worksheet for each unit).
 - Learner progress is kept only in the browser (key hve_mm). Anonymous events: mmv, mm, mmx. After changing words, regenerate agent/MapLabels.gs so the usage summary names the hardest words.
 - Apps Script: replace Analytics.gs and add MapLabels.gs, then Refresh usage summary.
+
+## My passport (added Dec 2026)
+- passport.html: private on-phone record. Four stamps per unit (revised key points, explored the map, filled the map, practised the quiz; two stamps if maps are off), ranks Seeker (0-39%), Thinker (40-79%), Changemaker (80%+), and four effort badges. Reads existing keys (hve_p, hve_mm, hve_g, hve_today). Sends nothing, carries no marks.

@@ -37,7 +37,7 @@ function render(){
  steps.forEach(function(x,i){
   h+='<li style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><input type="checkbox" id="td'+i+'" data-i="'+i+'" style="width:22px;height:22px;margin-top:3px"'+(T.done[i]?' checked':'')+'><label for="td'+i+'" style="flex:1">'+(x[1]?'<a href="'+x[1]+'" style="font-weight:700">'+esc(x[0])+'</a>':esc(x[0]))+'</label></li>'});
  h+='</ol><p style="margin:6px 0;font-size:.95rem">'+(done===4?'Well done. Come back tomorrow.':done?done+' of 4 done. Keep going.':'Tick each step when you finish it.')+'</p>';
- h+='<details><summary style="cursor:pointer;font-weight:700">My progress</summary>'+progress()+'<p style="font-size:.85rem;margin:6px 0">Private. Stays on this phone. No names, no ranking.</p></details>';
+ h+='<details><summary style="cursor:pointer;font-weight:700">My progress</summary>'+progress()+'<p style="font-size:.85rem;margin:6px 0">Private. Stays on this phone. No names, no ranking. <a href="passport.html">Open my passport</a></p></details>';
  if(left<=1)h+='<p style="margin:8px 0"><a href="last24.html" style="font-weight:700">Open the last 24 hours page</a></p>';
  host.innerHTML=h;
  [].forEach.call(host.querySelectorAll('input[data-i]'),function(c){c.onchange=function(){T.done[+c.getAttribute('data-i')]=c.checked?1:0;
