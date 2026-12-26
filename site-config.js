@@ -19,7 +19,7 @@ window.SITE = {
   openers: true,                  // set true to show the golden circle opener (why, how, what) inside each unit card
   maps: true,                     // set true to show the Concept Maps tab (after the content is approved)
   analytics: {                     // anonymous usage counting; leave blank to switch off
-    endpoint: "https://script.google.com/macros/s/AKfycbx_z1HNnk7TNlydstY3ZV54H9-Et5BqhD4vHFDTIJULgHJoA9qQdqnFmaUv-VDqZLOvdw/exec",                  // the same web app URL used in agent.html
+    endpoint: "https://script.google.com/macros/s/AKfycbzOJKFQZ0BxcsktswV_71nMJOWoMm_Oenfh5G_RRF2q3USmfxXFD-FewJYxObEYMWBCKg/exec",                  // the same web app URL used in agent.html
     goatcounter: "karthi21c",               // optional: your GoatCounter code, e.g. "ge3791-kcet"
     showCounter: true,             // show "N learners have used this site" on the home page
     counterMin: 25                 // show it only after this many devices
