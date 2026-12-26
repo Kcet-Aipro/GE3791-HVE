@@ -36,7 +36,7 @@ h+='<div class="card"><h2>'+bi('Do together','சேர்ந்து செய
 h+='<div class="card"><h2>'+bi('Check yourself: 5 questions','உங்களைச் சோதியுங்கள்: 5 கேள்விகள்')+'</h2><p class="sub">'+bi('Practice only. Nothing is marked.','பயிற்சி மட்டும். மதிப்பெண் எதுவும் கிடையாது.')+'</p><div id="qz"></div></div>';
 /* reflection */
 var RF=rd("hve_ur",{});
-h+='<div class="card"><h2>'+bi('Think and write','சிந்தித்து எழுதுங்கள்')+'</h2><p>'+(O.ref?bi(O.ref.en,O.ref.ta):'What is one idea from this unit that you will use in daily life?')+'</p><textarea id="rf" rows="4" aria-label="My reflection" placeholder="Write here. Do not write names. It stays on this phone. · இங்கே எழுதுங்கள். பெயர்கள் எழுத வேண்டாம். இது உங்கள் phone-லேயே இருக்கும்."></textarea><div class="row"><button type="button" id="rfs">Save</button><span class="sub" id="rfm"></span></div></div>';
+h+='<div class="card"><h2>'+bi('Think and write','சிந்தித்து எழுதுங்கள்')+'</h2><p>'+(O.ref?bi(O.ref.en,O.ref.ta):'What is one idea from this unit that you will use in daily life?')+'</p><textarea id="rf" rows="4" aria-label="My reflection" placeholder="Write here. Do not write names. It stays on this phone. · இங்கே எழுதுங்கள். பெயர்கள் எழுத வேண்டாம். இது உங்கள் phone-லேயே இருக்கும்."></textarea><div class="row"><button type="button" id="rfs">Save</button><button type="button" id="rft" hidden>Send to my teacher</button><span class="sub" id="rfm"></span></div></div>';
 /* materials and exam */
 var mat='';if(MAT.folder)mat='<a class="btn" href="https://drive.google.com/drive/folders/'+MAT.folder+'" target="_blank" rel="noopener">Class slides and handouts (Google Drive, view only) · வகுப்பு slides மற்றும் handouts (Google Drive, பார்க்க மட்டும்)</a>';
 var ex=(window.hveExamOn&&hveExamOn())?'<a class="btn" href="revision.html#u'+u+'">Exam revision for this unit</a>':'';
@@ -59,7 +59,8 @@ drawS();s7.onclick=function(e){var b=e.target.closest("button[data-i]");if(!b)re
 /* listen */
 if(typeof LV!=="undefined"){document.querySelector(".card .kw")&&document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.lis");if(!b||!window.speechSynthesis)return;var l=LV[+b.getAttribute("data-i")];speechSynthesis.cancel();[[l.en,"en-IN"],[l.ta,"ta-IN"]].forEach(function(p){var x=new SpeechSynthesisUtterance(p[0]);x.lang=p[1];x.rate=.9;speechSynthesis.speak(x)})})}
 /* reflection */
-var ta=document.getElementById("rf");ta.value=RF[u]||"";document.getElementById("rfs").onclick=function(){RF[u]=ta.value;wr("hve_ur",RF);document.getElementById("rfm").textContent="Saved on this phone."};
+var ta=document.getElementById("rf");ta.value=RF[u]||"";document.getElementById("rfs").onclick=function(){RF[u]=ta.value;wr("hve_ur",RF);document.getElementById("rfm").textContent="Saved on this phone.";var tb=document.getElementById("rft");if(tb&&window.hveJoin&&hveJoin.get())tb.hidden=false};document.getElementById("rf").addEventListener("focus",function(){var t=document.getElementById("rft");if(t&&window.hveJoin&&hveJoin.get())t.hidden=false});
+(function(){var tb=document.getElementById("rft");if(!tb)return;var on=window.hveJoin&&hveJoin.get();tb.hidden=!on;tb.onclick=function(){if(!ta.value.trim()){document.getElementById("rfm").textContent="Write something first.";return}RF[u]=ta.value;wr("hve_ur",RF);hveJoin.send({kind:"reflection",unit:u,a:ta.value.trim().slice(0,600)});document.getElementById("rfm").textContent="Sent to your teacher. It waits if there is no signal."}})();
 /* quiz */
 var QZ=document.getElementById("qz");
 function loadQ(done){var list=(S.practiceBatches||[]).slice();(function next(){var f=list.shift();if(!f)return done();var s=document.createElement("script");s.src=f+"?v=20261112b";s.onload=next;s.onerror=next;document.head.appendChild(s)})()}

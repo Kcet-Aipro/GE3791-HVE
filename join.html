@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Join your class</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--ok:#1b7f3b;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c;--ok:#74d08f;--bad:#ff9a92}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:680px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:18px;color:var(--navy);margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:14px}.ta{display:block;color:var(--mut);font-size:15px}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+button,.btn{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.p{background:var(--navy);color:#fff}button.on{background:var(--navy);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:64px}
+.q{margin:10px 0}.o{display:block;width:100%;text-align:left;margin:6px 0;font-weight:400;color:var(--ink)}.o.ok{border-color:var(--ok);background:rgba(27,127,59,.12)}.o.bad{border-color:var(--bad);background:rgba(179,38,30,.1)}
+.ex{margin-top:6px;padding:8px 10px;border-left:5px solid var(--navy);background:var(--card);font-size:15px}
+input[type=text],input[type=tel],input[type=password]{width:100%;font:inherit;padding:11px;border-radius:8px;border:2px solid var(--line);background:var(--card);color:var(--ink);margin:4px 0 10px}label.f{font-weight:700;display:block}.msg{padding:10px 12px;border-radius:10px;margin:10px 0;border:2px solid var(--navy)}.msg.bad{border-color:var(--bad);color:var(--bad)}.msg.ok{border-color:var(--ok);color:var(--ok)}.chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}.chk input{width:24px;height:24px;margin-top:3px;flex:none}table.pg{border-collapse:collapse;width:100%;font-size:15px}table.pg td,table.pg th{border:1px solid var(--line);padding:6px 8px;text-align:center}table.pg th{background:var(--bg)}.note{background:#fff7e0;color:#4a3500;border:2px solid #b26a00;border-radius:10px;padding:10px 12px;margin:10px 0}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="orientation.html">Day 0</a> · <a href="passport.html">My passport</a></p>
+<h1>Join your class</h1>
+<p class="ta" lang="ta">உங்கள் class-ல் இணையுங்கள்</p>
+<div id="app"></div>
+</main>
+<script src="site-config.js?v=20261226d"></script>
+<script src="nav.js?v=20261226f"></script>
+<script>
+(function(){
+var S=window.SITE||{},app=document.getElementById("app");
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function bi(en,ta){return en+'<span class="ta" lang="ta">'+ta+'</span>'}
+var ERR={noreg:bi("This register number is not on the class list. Check the number, or ask your teacher.","இந்த register number class list-ல் இல்லை. எண்ணைச் சரிபார்க்கவும் அல்லது teacher-இடம் கேளுங்கள்."),code:bi("The class code is not correct. Ask your teacher for it.","Class code தவறு. Teacher-இடம் கேளுங்கள்."),pin:bi("That PIN does not match. After 5 wrong tries you must wait 15 minutes.","PIN பொருந்தவில்லை. 5 முறை தவறினால் 15 நிமிடம் காத்திருக்க வேண்டும்."),pinfmt:bi("Choose exactly 4 digits for your PIN.","PIN-க்கு சரியாக 4 இலக்கங்கள் தேர்ந்தெடுக்கவும்."),locked:bi("Too many wrong tries. Please wait 15 minutes, or ask your teacher to reset your PIN.","அதிக தவறான முயற்சிகள். 15 நிமிடம் காத்திருக்கவும் அல்லது teacher-இடம் PIN reset கேளுங்கள்."),busy:bi("Too many tries just now. Please wait a few minutes.","இப்போது அதிக முயற்சிகள். சில நிமிடம் காத்திருக்கவும்."),server:bi("The class register did not answer. Please try again in a minute.","Class register பதிலளிக்கவில்லை. ஒரு நிமிடம் கழித்து மீண்டும் முயற்சிக்கவும்.")};
+function say(id,cls,h){var e=document.getElementById(id);e.className="msg "+cls;e.innerHTML=h;e.hidden=false}
+function form(){
+ app.innerHTML='<div class="card"><h2>Why join?</h2><p>When you join, your teacher can see how you are moving through the course and help you early, before an exam makes it hard. Your exit tickets and reflections can reach your teacher from this phone. Joining is your choice.<span class="ta" lang="ta">Join செய்தால், நீங்கள் course-ல் எப்படி முன்னேறுகிறீர்கள் என்று teacher பார்த்து, தேர்வுக்கு முன்பே உதவ முடியும். உங்கள் exit tickets, reflections இந்த phone-இலிருந்து teacher-க்குச் செல்லும். Join செய்வது உங்கள் விருப்பம்.</span></p></div>'+
+ '<div class="card"><h2>Your details</h2><label class="f" for="rg">Register number<span class="ta" lang="ta">Register number</span></label><input id="rg" type="tel" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="for example 421325114001">'+
+ '<label class="f" for="cc">Class code<span class="ta" lang="ta">Class code (teacher சொல்வார்)</span></label><input id="cc" type="text" autocomplete="off" autocapitalize="characters" placeholder="given by your teacher">'+
+ '<label class="f" for="pn">Choose a 4-digit PIN<span class="ta" lang="ta">4 இலக்க PIN ஒன்றைத் தேர்ந்தெடுக்கவும்</span></label><input id="pn" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 digits, not your birth year">'+
+ '<p class="sub">You need this PIN to sign in on a new phone. Your teacher cannot see it, but can reset it if you forget.<span class="ta" lang="ta">புதிய phone-ல் sign in செய்ய இந்த PIN தேவை. Teacher இதைப் பார்க்க முடியாது; மறந்தால் reset செய்யலாம்.</span></p></div>'+
+ '<div class="card"><h2>Consent</h2><label class="chk"><input type="checkbox" id="ok"><span>I agree that my register number, and the progress I choose to send (starter check score, periods ticked, quiz scores, exit tickets and reflections), are stored in my teacher\'s class register so that my teacher can support me and follow up. My name comes from the class list and only my teacher sees it. No marks, passwords or phone details are collected. I can stop any time with Sign out, and my teacher will delete my record if I ask.<span class="ta" lang="ta">என் register number-ம், நான் அனுப்பத் தேர்ந்தெடுக்கும் progress-ம் (starter check score, tick செய்த periods, quiz scores, exit tickets, reflections) என் teacher-ன் class register-ல் சேமிக்கப்படுவதை ஒப்புக்கொள்கிறேன். அதனால் teacher எனக்கு உதவவும் follow-up செய்யவும் முடியும். என் பெயர் class list-இலிருந்து எடுக்கப்படும்; teacher மட்டுமே பார்ப்பார். Marks, password, phone விவரங்கள் எதுவும் சேகரிக்கப்படாது. Sign out மூலம் எப்போது வேண்டுமானாலும் நிறுத்தலாம்; கேட்டால் teacher என் record-ஐ நீக்குவார்.</span></span></label>'+
+ '<div id="mg" class="msg" hidden></div><div class="row"><button type="button" class="p" id="go">Join my class</button> <a class="btn" href="index.html">Continue without joining</a></div></div>';
+ document.getElementById("go").onclick=function(){
+  var reg=document.getElementById("rg").value.replace(/\D/g,""),cc=document.getElementById("cc").value.trim(),pn=document.getElementById("pn").value.trim();
+  if(!/^\d{9,14}$/.test(reg))return say("mg","bad",ERR.noreg);if(!cc)return say("mg","bad",ERR.code);if(!/^\d{4}$/.test(pn))return say("mg","bad",ERR.pinfmt);
+  if(!document.getElementById("ok").checked)return say("mg","bad",bi("Please tick the consent box to join.","Join செய்ய consent box-ஐ tick செய்யவும்."));
+  var b=document.getElementById("go");b.disabled=true;say("mg","",bi("Checking with the class register...","Class register-ல் சரிபார்க்கிறது..."));
+  hveJoin.post({op:"join",reg:reg,code:cc,pin:pn}).then(function(r){b.disabled=false;
+   if(r&&r.ok){hveJoin.save({reg:reg,tok:r.tok,mask:r.mask,sec:r.sec});try{localStorage.removeItem("hve_authfail")}catch(e){}hveJoin.sync(true);hveJoin.flush();joined(true)}
+   else say("mg","bad",ERR[(r&&r.err)||"server"]||ERR.server)}).catch(function(){b.disabled=false;say("mg","bad",bi("No connection. Please try again when you have a signal.","Connection இல்லை. Signal கிடைத்ததும் மீண்டும் முயற்சிக்கவும்."))})}}
+function fmt(d){if(!d)return "-";var t=new Date(d);return isNaN(t)?String(d):t.toLocaleDateString("en-IN",{day:"2-digit",month:"short"})}
+function joined(fresh){var j=hveJoin.get(),q=JSON.parse(localStorage.getItem("hve_q")||"[]");
+ app.innerHTML=(fresh?'<div class="msg ok">Joined. Welcome. · Join ஆகிவிட்டீர்கள். வரவேற்கிறோம்.</div>':"")+
+ '<div class="card"><h2>You are joined</h2><p>Signed in as <b>'+esc(j.mask)+'</b>'+(j.sec?' · Section '+esc(j.sec):'')+' · Register number ending <b>'+esc(j.reg.slice(-3))+'</b><span class="ta" lang="ta">நீங்கள் class-ல் இணைந்துள்ளீர்கள்.</span></p>'+
+ (localStorage.getItem("hve_authfail")?'<div class="msg bad">Your sign-in has expired on this phone. Sign out and join again with your PIN.<span class="ta" lang="ta">இந்த phone-ல் sign-in காலாவதியானது. Sign out செய்து PIN-உடன் மீண்டும் join செய்யவும்.</span></div>':'')+
+ '<p class="sub" id="wq">'+(q.length?q.length+' item(s) waiting to send. They go when you have a signal.':'Nothing waiting to send.')+'</p>'+
+ '<div class="row"><button type="button" class="p" id="rf">Send my progress now</button> <button type="button" id="so">Sign out</button></div><div id="mg" class="msg" hidden></div></div>'+
+ '<div id="nt"></div><div class="card" id="pr"><h2>My progress</h2><p class="sub">Loading...</p></div>';
+ document.getElementById("so").onclick=function(){if(confirm("Sign out on this phone? Your progress stays here, but it will stop going to your teacher.")){hveJoin.signout();form()}};
+ document.getElementById("rf").onclick=function(){hveJoin.sync(true);hveJoin.flush();load()};
+ load()}
+function load(){var b=hveJoin.auth({op:"me"});hveJoin.post(b).then(function(r){var pr=document.getElementById("pr");if(!pr)return;
+  if(!r||!r.ok){pr.innerHTML='<h2>My progress</h2><p class="sub">'+(r&&r.err==="auth"?"Please sign in again.":"Could not reach the register just now. Showing what is on this phone.")+'</p>'+local();return}
+  var h='<h2>My progress</h2><p class="sub">Last sent: '+fmt(r.last)+'. Only you and your teacher see this. No marks are shown here.</p><table class="pg"><tr><th></th><th>Unit I</th><th>II</th><th>III</th><th>IV</th><th>V</th></tr><tr><td>Periods</td>'+r.up.map(function(x){return"<td>"+(x||0)+"/7</td>"}).join("")+'</tr><tr><td>Quiz</td>'+r.uq.map(function(x){return"<td>"+(x||"-")+"</td>"}).join("")+'</tr></table><p>Starter check: <b>'+(r.d0===""?"not yet":r.d0+"/10")+'</b> · End check: <b>'+(r.d2===""?"not yet":r.d2+"/10")+'</b> · Exit tickets sent: <b>'+(r.tk||0)+'</b> · Reflections sent: <b>'+(r.refl||0)+'</b></p>';
+  pr.innerHTML=h;
+  if(r.note){document.getElementById("nt").innerHTML='<div class="note"><b>Note from your teacher · Teacher-இடமிருந்து குறிப்பு</b><br>'+esc(r.note)+'</div>'}
+ }).catch(function(){var pr=document.getElementById("pr");if(pr)pr.innerHTML='<h2>My progress</h2><p class="sub">No connection. Showing what is on this phone.</p>'+local()})}
+function local(){var s=hveJoin.snap(),up=s.up||{},uq=s.uq||{},h='<table class="pg"><tr><th></th><th>I</th><th>II</th><th>III</th><th>IV</th><th>V</th></tr><tr><td>Periods</td>';
+ for(var u=1;u<=5;u++)h+="<td>"+((up[u]||[]).filter(Boolean).length)+"/7</td>";h+="</tr><tr><td>Quiz</td>";for(u=1;u<=5;u++)h+="<td>"+(uq[u]?uq[u][0]+"/"+uq[u][1]:"-")+"</td>";return h+"</tr></table>"}
+function go(){if(!window.hveJoin)return setTimeout(go,100);S.analytics&&S.analytics.endpoint?(hveJoin.get()?joined(false):form()):(app.innerHTML='<div class="card"><p>Class sign-in is not switched on for this site yet.</p></div>')}
+go();
+})();
+</script></body></html>

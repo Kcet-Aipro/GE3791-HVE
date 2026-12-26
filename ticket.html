@@ -20,10 +20,10 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid 
 <p class="sub"><a href="index.html">← Course home</a> · <a href="passport.html">My passport</a> · <a href="practice.html">Practice quiz</a></p>
 <h1>After class</h1>
 <div class="card" id="lw"></div>
-<div class="card"><h2>60-second exit ticket</h2><p class="sub">Pick the unit you just studied. About one minute. It stays on this phone.<span class="ta">இப்போது படித்த unit-ஐத் தேர்ந்தெடுங்கள். ஒரு நிமிடம் போதும். இந்த போனில் மட்டும் இருக்கும்.</span></p>
+<div class="card"><h2>60-second exit ticket</h2><p class="sub">Pick the unit you just studied. About one minute. It stays on this phone unless you have joined your class.<span class="ta">இப்போது படித்த unit-ஐத் தேர்ந்தெடுங்கள். ஒரு நிமிடம் போதும். இந்த போனில் மட்டும் இருக்கும்.</span></p>
 <div class="row" id="uu"></div><div id="tk"></div></div>
 <div class="card" id="hist"></div>
-<p class="sub">Your answers are private: no names, no marks, nothing sent. The check question comes from the practice bank for that unit.<span class="ta">உங்கள் பதில்கள் தனிப்பட்டவை: பெயர் இல்லை, மதிப்பெண் இல்லை, எதுவும் அனுப்பப்படாது.</span></p>
+<p class="sub">Your answers are private: no names, no marks, nothing sent. If you have joined your class, your ticket also goes to your teacher. The check question comes from the practice bank for that unit.<span class="ta">உங்கள் பதில்கள் தனிப்பட்டவை: பெயர் இல்லை, மதிப்பெண் இல்லை, எதுவும் அனுப்பப்படாது. நீங்கள் class-ல் join செய்திருந்தால், உங்கள் ticket teacher-க்கும் செல்லும்.</span></p>
 </main>
 <script src="site-config.js?v=20261226d"></script>
 <script src="practice-data.js"></script>
@@ -68,7 +68,7 @@ function ticket(){var host=document.getElementById('tk');if(!unit){host.innerHTM
  [].forEach.call(host.querySelectorAll('[data-c]'),function(b){b.onclick=function(){conf=+b.getAttribute('data-c');[].forEach.call(host.querySelectorAll('[data-c]'),function(x){x.className=x===b?'on':''})}});
  if(q)ask(q,Math.random,document.getElementById('cq'),function(c){ok=c});else document.getElementById('cq').textContent='No question for this unit yet.';
  document.getElementById('sv').onclick=function(){if(!conf){document.getElementById('sm').textContent='Tap how sure you feel first.';return}
-  var E=rd('hve_exit',[]);E.push({d:ymd(new Date()),u:unit,c:conf,a:document.getElementById('t1').value.trim(),b:document.getElementById('t2').value.trim(),ok:ok});wr('hve_exit',E);document.getElementById('sm').textContent='Saved on this phone. Well done.';history_();setTimeout(function(){unit=0;units();ticket()},1200)};
+  var E=rd('hve_exit',[]);E.push({d:ymd(new Date()),u:unit,c:conf,a:document.getElementById('t1').value.trim(),b:document.getElementById('t2').value.trim(),ok:ok});wr('hve_exit',E);var _j=window.hveJoin&&hveJoin.get();if(_j)hveJoin.send({kind:'ticket',unit:unit,conf:conf,a:document.getElementById('t1').value.trim(),b:document.getElementById('t2').value.trim(),ok:ok===null?null:(ok?1:0)});document.getElementById('sm').textContent=_j?'Saved, and sent to your teacher (it waits if there is no signal). Well done.':'Saved on this phone. Well done.';history_();setTimeout(function(){unit=0;units();ticket()},1200)};
  document.getElementById('cp').onclick=function(){var t='GE3791 exit ticket, Unit '+unit+'\nSure: '+conf+'/4\nClear: '+document.getElementById('t1').value+'\nStill unclear: '+document.getElementById('t2').value;
   if(navigator.share)navigator.share({text:t}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(t).then(function(){document.getElementById('sm').textContent='Copied. Paste it to your teacher if you wish.'})}}
 function history_(){var E=rd('hve_exit',[]).slice(-5).reverse(),h='<h2>My recent tickets</h2>';
@@ -78,5 +78,5 @@ load(function(){lastWeek();units();history_()});
 })();
 </script>
 <script src="track.js?v=20261111b"></script>
-<script src="nav.js?v=20261226e"></script>
+<script src="nav.js?v=20261226f"></script>
 </body></html>
