@@ -16,6 +16,7 @@ window.SITE = {
   nextCohort: "July 2027",         // shown in the banner between cohorts
   updated: "10 Nov 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch
+  examMode: false,                // set true near the end of the term to show the Exam group (revision, last 24 hours) and the exam section on the home page
   openers: true,                  // set true to show the golden circle opener (why, how, what) inside each unit card
   maps: true,                     // set true to show the Concept Maps tab (after the content is approved)
   analytics: {                     // anonymous usage counting; leave blank to switch off

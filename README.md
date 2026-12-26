@@ -93,3 +93,7 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 ## Grouped menu and unit openers (added Dec 2026)
 - The home menu is grouped into Course, Learn, Practise and Exam drop-downs plus My passport. Add a page by adding a link inside the matching group in index.html.
 - openers.js + openers-data.js show the approved golden circle opener (hook, why, how, what, remember, reflect, English and Tamil) inside each unit card. Switch off with `openers: false` in site-config.js.
+
+## Course-first structure (added Dec 2026)
+- Menu groups: Course, Units, Learn together, Practise, Exam, My passport. The Exam group, the exam section and the exam revision block on the home page show only when `examMode: true` in site-config.js. Switch it on about three weeks before the end-semester exam.
+- syllabus.html (R2021 objectives, units, reading texts, outcomes, references) and orientation.html (Day 0 steps and a 10-question starter check, kept on the phone as `hve_diag`).
