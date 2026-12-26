@@ -27,14 +27,14 @@
 <a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore. Affiliated to Anna University, accredited by NAAC, approved by AICTE."></a>
 <nav class="nav" aria-label="Sections">
   <details class="dd"><summary>Course</summary><div class="dm"><a href="orientation.html">Day 0: begin here</a><a href="syllabus.html">Syllabus and outcomes</a><a href="#overview">Overview</a><a href="#resources">Learning resources</a><a href="#schedule">Weekly schedule</a><a href="#assessment">Assessment</a><a href="#contact">Contact</a></div></details>
-  <details class="dd"><summary>Units</summary><div class="dm"><a href="#unit-1">Unit I Democratic Values</a><a href="#unit-2">Unit II Secular Values</a><a href="#unit-3">Unit III Scientific Values</a><a href="#unit-4">Unit IV Social Ethics</a><a href="#unit-5">Unit V Scientific Ethics</a></div></details>
+  <details class="dd"><summary>Units</summary><div class="dm"><a href="unit1.html">Unit I Democratic Values</a><a href="unit2.html">Unit II Secular Values</a><a href="unit3.html">Unit III Scientific Values</a><a href="unit4.html">Unit IV Social Ethics</a><a href="unit5.html">Unit V Scientific Ethics</a></div></details>
   <details class="dd"><summary>Learn together</summary><div class="dm"><a href="story.html">Campus story</a><a href="vote.html">Class vote</a><a href="mindmap.html" id="mapnav" hidden>Concept maps</a><a href="simulation.html">Simulation</a><a href="agent.html">Class agent</a></div></details>
-  <details class="dd"><summary>Practise</summary><div class="dm"><a href="practice.html">Practice quiz</a><a href="quiz.html">Case quiz</a><a href="ticket.html">After class</a></div></details>
+  <details class="dd"><summary>Practise</summary><div class="dm"><a href="practice.html">Practice quiz</a><a href="quiz.html">Case quiz</a><a href="ticket.html">After class</a><a href="orientation.html?mode=end">End check</a></div></details>
   <details class="dd" id="examgrp" hidden><summary>Exam</summary><div class="dm"><a href="revision.html">Exam revision</a><a href="last24.html">Last 24 hours</a></div></details>
   <a class="solo" href="passport.html">My passport</a>
 </nav>
 <script>document.addEventListener("click",function(e){var n=document.querySelectorAll(".nav .dd[open]");for(var i=0;i<n.length;i++){if(!n[i].contains(e.target)||(e.target.tagName==="A"))n[i].removeAttribute("open")}});</script>
-<script>document.addEventListener("DOMContentLoaded",function(){try{var S=window.SITE||{};if(S.maps===true)document.getElementById("mapnav").hidden=false;if(S.examMode===true)document.getElementById("examgrp").hidden=false;else{var x=document.querySelectorAll("[data-exam]");for(var i=0;i<x.length;i++)x[i].hidden=true}}catch(e){}})</script>
+<script>document.addEventListener("DOMContentLoaded",function(){try{var on=window.hveExamOn&&hveExamOn();if(!on){var x=document.querySelectorAll("[data-exam]");for(var i=0;i<x.length;i++)x[i].hidden=true}for(var u=1;u<=5;u++){var c=document.getElementById("unit-"+u);if(c){var l=document.createElement("p");l.innerHTML='<a href="unit'+u+'.html"><b>Open the Unit '+u+' page →</b></a>';c.appendChild(l)}}}catch(e){}})</script>
 <main>
 <section id="cohortbanner" class="exam" hidden aria-live="polite"></section>
 <section class="hero" aria-labelledby="h1">
@@ -228,9 +228,10 @@
   <p>Affiliated to Anna University &middot; <span style="white-space:nowrap">Last updated: <span id="upd">10 Nov 2026</span></span></p>
   <p class="ack" style="margin:16px auto 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.3);max-width:548px;font-size:14px;line-height:1.6"><strong>Acknowledgement.</strong> With sincere thanks to the Vicharanashala Lab for Education Design (VLED), IIT Ropar, for continuously empowering us through training under the Malaviya Mission Teacher Training Programme (MMTTP).</p>
 </footer>
-<script src="site-config.js?v=20261225a"></script>
+<script src="site-config.js?v=20261226b"></script>
 <script src="today.js?v=20261225a" defer></script>
 <script src="offline.js?v=20261225a" defer></script>
+<script src="nav.js?v=20261226b" defer></script>
 <script src="openers-data.js?v=20261226a" defer></script>
 <script src="openers.js?v=20261226a" defer></script>
 <script src="track.js?v=20261111b"></script>

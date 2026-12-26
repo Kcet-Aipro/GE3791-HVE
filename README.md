@@ -97,3 +97,10 @@ GitHub Pages can take a few minutes, and phones keep old copies. When you change
 ## Course-first structure (added Dec 2026)
 - Menu groups: Course, Units, Learn together, Practise, Exam, My passport. The Exam group, the exam section and the exam revision block on the home page show only when `examMode: true` in site-config.js. Switch it on about three weeks before the end-semester exam.
 - syllabus.html (R2021 objectives, units, reading texts, outcomes, references) and orientation.html (Day 0 steps and a 10-question starter check, kept on the phone as `hve_diag`).
+
+## Unit pages, shared menu and view options (added Dec 2026)
+- unit1.html to unit5.html are thin shells; unit.js builds them from unit-data.js (plain-words topics and reading guides, add Tamil in the `ta` fields after review), openers-data.js, mindmap-data.js (key words with Tamil and Listen), story-data.js, vote-data.js, materials.js and the practice bank. Period ticks are kept on the phone as `hve_up`, unit quiz results as `hve_uq`, reflections as `hve_ur`.
+- nav.js is the ONLY place the menu is edited. It builds the menu on every page, the view options (Tamil first, bigger text, high contrast) and the first-visit card.
+- `examMode: "auto"` shows the Exam group and exam section 21 days before `examDate`. Use true or false to force it.
+- End check: orientation.html?mode=end repeats the Day 0 ten questions and compares with the start (`hve_diag2`).
+- The passport has a fifth stamp, "Unit periods done" (6 of 7 ticks).

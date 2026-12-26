@@ -24,27 +24,27 @@ main{max-width:680px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size
 <div class="card"><h2>My badges</h2><div class="bd" id="badges"></div><p class="sub">Badges reward steady effort, not only high scores.<span class="ta">மதிப்பெண் மட்டுமல்ல, தொடர்ந்து முயற்சி செய்வதற்கே பேட்ஜ்.</span></p></div>
 <div class="card sub">Private. Everything is counted on this phone only. No names, no marks, no ranking against others. It cannot change your marks.<span class="ta">இது உங்கள் போனில் மட்டும். மதிப்பெண்ணில் எந்த மாற்றமும் இல்லை.</span></div>
 </main>
-<script src="site-config.js?v=20261225a"></script>
+<script src="site-config.js?v=20261226b"></script>
 <script>
 (function(){
 var S=window.SITE||{},mapsOn=S.maps===true;
 function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}}
 var P=rd('hve_p')||{},M=rd('hve_mm')||{},G=rd('hve_g')||{},T=rd('hve_today')||{};
 var NAME=['Democratic Values','Secular Values','Scientific Values','Social Ethics','Scientific Ethics'],WORDS=[17,17,15,20,16],COL=['u1','u2','u3','u4','u5'];
-var seenAll=Object.keys(M.seen||{});
-var stamps=[['📖','Revised key points'],['🗺️','Explored the map'],['✍️','Filled the map'],['❓','Practised the quiz']];
-if(!mapsOn)stamps=[stamps[0],stamps[3]];
+var seenAll=Object.keys(M.seen||{}),UP=rd('hve_up')||{};
+var stamps=[['📖','Revised key points'],['🗺️','Explored the map'],['✍️','Filled the map'],['❓','Practised the quiz'],['📅','Unit periods done']];
+if(!mapsOn)stamps=[stamps[0],stamps[3],stamps[4]];
 var total=0,got=0,perUnit=[],units='';
 for(var u=1;u<=5;u++){
   var seen=seenAll.filter(function(k){return k.indexOf('u'+u+'n')===0}).length;
   var h=(G.h&&G.h[u])||[0,0];
-  var flags={0:!!P['u'+u],1:seen>=Math.ceil(WORDS[u-1]/2),2:M.best&&M.best[u]!=null,3:h[1]>0};
-  var set=mapsOn?[flags[0],flags[1],flags[2],flags[3]]:[flags[0],flags[3]];
+  var flags={0:!!P['u'+u],1:seen>=Math.ceil(WORDS[u-1]/2),2:M.best&&M.best[u]!=null,3:h[1]>0,4:(UP[u]||[]).filter(Boolean).length>=6};
+  var set=mapsOn?[flags[0],flags[1],flags[2],flags[3],flags[4]]:[flags[0],flags[3],flags[4]];
   var n=set.filter(Boolean).length;total+=set.length;got+=n;perUnit.push(n);
   units+='<div class="row"><div><b>Unit '+u+'</b> '+NAME[u-1]+'</div><div class="st">'+set.map(function(on,i){return '<span class="s'+(on?' on':'')+'" style="'+(on?'background:var(--'+COL[u-1]+')':'')+'" title="'+stamps[i][1]+'" aria-label="'+stamps[i][1]+(on?' done':' not yet')+'">'+(on?stamps[i][0]:'·')+'</span>'}).join('')+'</div></div>';
 }
 document.getElementById('units').innerHTML=units;
-document.getElementById('key').textContent='Stamps: '+stamps.map(function(s){return s[0]+' '+s[1]}).join(' · ')+'. The map stamp needs half of the unit\'s words opened.';
+document.getElementById('key').textContent='Stamps: '+stamps.map(function(s){return s[0]+' '+s[1]}).join(' · ')+'. The map stamp needs half of the unit\'s words opened. The periods stamp needs 6 periods ticked on the unit page.';
 var pc=total?got/total:0,r=pc>=.8?['Changemaker','மாற்றத்தை உருவாக்குபவர்']:pc>=.4?['Thinker','சிந்தனையாளர்']:['Seeker','தேடுபவர்'];
 var nxt=pc>=.8?'You have reached the top rank. Keep helping others.':pc>=.4?(Math.ceil(.8*total)-got)+' more stamps to Changemaker.':(Math.ceil(.4*total)-got)+' more stamps to Thinker.';
 document.getElementById('rank').innerHTML='<span class="sub" style="color:#dbe5f7">My rank</span><b>'+r[0]+'</b><span class="ta">'+r[1]+'</span><div class="bar" aria-hidden="true"><i style="width:'+Math.round(pc*100)+'%"></i></div>'+got+' of '+total+' stamps · '+nxt;
@@ -58,4 +58,5 @@ try{window.hveTrack&&hveTrack('view','passport')}catch(e){}
 })();
 </script>
 <script src="track.js?v=20261111b"></script>
+<script src="nav.js?v=20261226b"></script>
 </body></html>

@@ -18,7 +18,7 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid 
 .tbl{width:100%;border-collapse:collapse;font-size:15px}.tbl th,.tbl td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.tbl th{background:rgba(31,56,100,.08)}.pill{display:inline-block;background:var(--navy);color:#fff;border-radius:999px;padding:1px 10px;font-size:13px;font-weight:700}.step{display:flex;gap:10px;margin:8px 0}.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center}.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
 </style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
 <main>
-<p class="sub"><a href="index.html">← Course home</a> · <a href="syllabus.html">Syllabus</a> · <a href="orientation.html">Day 0</a> · <a href="passport.html">My passport</a></p><h1>Day 0: begin the course</h1>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="syllabus.html">Syllabus</a> · <a href="orientation.html">Day 0</a> · <a href="passport.html">My passport</a></p><h1 id="ph">Day 0: begin the course</h1>
 <p class="sub">Five small steps. About 15 minutes. Nothing here carries marks.</p>
 <div class="card"><h2>Why this course?</h2><p>In your village, who decides where the new road or bus stop will come? How does a family decide what is fair? Every day, people make choices about fairness, faith, facts and responsibility. This course helps you make those choices with clear thinking. An engineer who respects every voice and asks for evidence builds things that serve everyone.</p></div>
 <div class="card"><h2>How we will learn</h2><p>Each unit has 6 class periods and 1 practice period. In every unit you will: read a short story from campus life, vote on a real dilemma and talk it over, take a 60-second exit ticket after class, collect a stamp in your passport, and try practice questions. Everything stays on your phone. No marks are taken from it.</p></div>
@@ -34,7 +34,7 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid 
 </main>
 <script src="practice-data.js"></script><script>
 (function(){
-var K="hve_diag",P=window.PRACTICE||[],U=["Democratic Values","Secular Values","Scientific Values","Social Ethics","Scientific Ethics"];
+var END=/[?&]mode=end/.test(location.search),K=END?"hve_diag2":"hve_diag",P=window.PRACTICE||[],U=["Democratic Values","Secular Values","Scientific Values","Social Ethics","Scientific Ethics"];
 function rd(){try{return JSON.parse(localStorage.getItem(K)||"null")}catch(e){return null}}
 function wr(v){try{localStorage.setItem(K,JSON.stringify(v))}catch(e){}}
 var Q=[];for(var u=1;u<=5;u++){var c=0;for(var i=0;i<P.length&&c<2;i++)if(P[i].u===u){Q.push(P[i]);c++}}
@@ -54,13 +54,15 @@ function finish(){
  var per=[0,0,0,0,0],tot=[0,0,0,0,0];Q.forEach(function(q,i){tot[q.u-1]++;if(ans[i])per[q.u-1]++});
  var s=ans.filter(Boolean).length;wr({d:new Date().toISOString().slice(0,10),per:per,tot:tot});show()}
 function show(){
- var r=rd();if(!r)return;document.getElementById("dg").hidden=true;var el=document.getElementById("dr");el.hidden=false;
+ var r=rd();if(!r)return;var b=END?(function(){try{return JSON.parse(localStorage.getItem('hve_diag')||'null')}catch(e){return null}})():null;document.getElementById("dg").hidden=true;var el=document.getElementById("dr");el.hidden=false;
  var s=r.per.reduce(function(a,b){return a+b},0),t=r.tot.reduce(function(a,b){return a+b},0);
- el.innerHTML='<h2>Your starting point</h2><p>You got <b>'+s+' of '+t+'</b> on '+r.d+'. This is only a start. Come back at the end of the course and see how far you have travelled.</p>'+
- r.per.map(function(p,i){return '<p><b>Unit '+(i+1)+' '+U[i]+'</b>: '+p+' of '+r.tot[i]+'<div class="bar"><i style="width:'+Math.round(p/Math.max(1,r.tot[i])*100)+'%"></i></div></p>'}).join('')+
+ el.innerHTML=(END?'<h2>Your end check</h2><p>You got <b>'+s+' of '+t+'</b> on '+r.d+'.'+(b?' At the start you got <b>'+b.per.reduce(function(a,c){return a+c},0)+' of '+t+'</b>. That is a change of <b>'+(s-b.per.reduce(function(a,c){return a+c},0))+'</b>.':' Take the Day 0 starter check to compare.')+' Well done for finishing the course.</p>':'<h2>Your starting point</h2><p>You got <b>'+s+' of '+t+'</b> on '+r.d+'. This is only a start. Come back at the end of the course and see how far you have travelled.</p>')+
+ r.per.map(function(p,i){return '<p><b>Unit '+(i+1)+' '+U[i]+'</b>: '+p+' of '+r.tot[i]+(b?' (start: '+b.per[i]+')':'')+'<div class="bar"><i style="width:'+Math.round(p/Math.max(1,r.tot[i])*100)+'%"></i></div></p>'}).join('')+
  '<p class="sub">Units with fewer correct answers are not a problem. They show where the class will spend more time with you.</p><div class="row"><a class="btn p" href="syllabus.html">See the syllabus</a><a class="btn" href="index.html">Course home</a><button id="rt">Take it again</button></div>';
  document.getElementById("rt").onclick=function(){try{localStorage.removeItem(K)}catch(e){}location.reload()}}
+if(END){var ph=document.getElementById('ph');ph.textContent='End check';var cs=document.querySelectorAll('main > .card');for(var q=0;q<cs.length;q++)if(cs[q].id!=='dg'&&cs[q].id!=='dr')cs[q].hidden=true;document.querySelector('#dg h2').textContent='End check: 10 questions';document.querySelector('#dg .sub').textContent='The same ten questions as Day 0. No marks. The result stays on this phone and is compared with your start.'}
 if(rd())show();else draw(0);
 })();
 </script>
+<script src="nav.js?v=20261226b"></script>
 </body></html>

@@ -28,7 +28,7 @@ small{color:var(--mut);display:block;margin-top:8px;font-size:12.5px}a{color:var
 <form id="f" class="row"><input id="q" placeholder="Type your question / கேள்வியை எழுதுங்கள்" maxlength="400" autocomplete="off" style="flex:4"><button style="flex:1">Send</button></form>
 <small>Do not type phone numbers or private details. Chats are kept for 4 weeks, then deleted. Answers come from your teacher's approved FAQ; anything else goes to your teacher. AI explanations, when shown, are marked and may be wrong.</small>
 </main>
-<script src="site-config.js?v=20261111b"></script>
+<script src="site-config.js?v=20261226b"></script>
 <script>
 const API = (window.SITE && window.SITE.analytics && window.SITE.analytics.endpoint) || 'PASTE_WEB_APP_URL_HERE';
 const chat = document.getElementById('chat'), q = document.getElementById('q');
@@ -46,4 +46,5 @@ async function ask(text){
 document.getElementById('f').addEventListener('submit', e => { e.preventDefault(); ask(q.value); });
 document.querySelectorAll('[data-q]').forEach(b => b.onclick = () => ask(b.dataset.q));
 </script><script src="track.js?v=20261111b"></script>
+<script src="nav.js?v=20261226b"></script>
 </body></html>

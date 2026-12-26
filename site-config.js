@@ -16,7 +16,7 @@ window.SITE = {
   nextCohort: "July 2027",         // shown in the banner between cohorts
   updated: "10 Nov 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch
-  examMode: false,                // set true near the end of the term to show the Exam group (revision, last 24 hours) and the exam section on the home page
+  examMode: "auto",               // "auto" = the Exam group and exam section appear 21 days before the exam date; true = always on; false = always off
   openers: true,                  // set true to show the golden circle opener (why, how, what) inside each unit card
   maps: true,                     // set true to show the Concept Maps tab (after the content is approved)
   analytics: {                     // anonymous usage counting; leave blank to switch off
@@ -32,3 +32,5 @@ window.SITE = {
     ["Part C", "1 question × 15 marks, either/or. It has been a unit essay (Apr 2025, 2026), a long cross-unit question (2024) or a three-part case of 5 marks each (Nov 2025). Unit IV (gender and social discrimination) came in Part C in three of the four papers. Prepare all five units."]
   ]
 };
+/* Is exam mode on today? Used by the menu, the home page and the unit pages. */
+window.hveExamOn=function(){var S=window.SITE||{};if(S.examMode===true)return true;if(S.examMode!=="auto")return false;var d=new Date(S.examDate+"T00:00:00"),t=new Date();t.setHours(0,0,0,0);var n=Math.round((d-t)/864e5);return n<=21&&n>=-1};
