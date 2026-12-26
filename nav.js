@@ -30,10 +30,10 @@ function fam(label,fn){return{fam:label,f:[1,2,3,4,5].map(fn)}}
 var G=[
 ["Home",[["index.html","Home page"],["join.html","Join your class"],["orientation.html","Day 0: begin here"],["syllabus.html","Syllabus and outcomes"],["index.html#schedule","Weekly schedule"],["index.html#assessment","Assessment"]]],
 ["Units",[1,2,3,4,5].map(function(u){return["unit"+u+".html","Unit "+RM[u]+" "+NM[u]]})],
-["Visualise and Learn",[fam("Unit path",function(u){return"unit"+u+".html#path"}),S.maps===true?fam("Concept map",function(u){return"mindmap.html#u"+u}):null,fam("Campus story",function(u){return"story.html#e"+u}),fam("Slides and handouts",function(u){return"unit"+u+".html#materials"}),["simulation.html","Simulation"]]],
+["Visualise and Learn",[fam("Unit path",function(u){return"unit"+u+".html#path"}),S.maps===true?fam("Concept map",function(u){return"mindmap.html#u"+u}):null,fam("Campus story",function(u){return"story.html#e"+u}),fam("Slides and handouts",function(u){return"unit"+u+".html#materials"}),["glossary.html","Tamil glossary"],["simulation.html","Simulation"]]],
 ["Practise",[fam("Unit quiz",function(u){return"unit"+u+".html#quiz"}),["practice.html","Practice quiz and game"],["quiz.html","Case quiz"],["ticket.html","After class ticket"],["orientation.html?mode=end","End check"],["passport.html","My passport"]]],
-["AI Coach",[["agent.html","Class agent"]]],
-["Team arena",[fam("Class vote",function(u){return"vote.html#d"+(2*u-1)}),["roleplay.html","Role-play (Unit IV)"]]]
+["AI Coach",[["coach.html","Build your prompt"],["coach.html#rules","5 rules for using AI"],["coach.html#after","After the chat"],["agent.html","Class agent"]]],
+["Team arena",[fam("Class vote",function(u){return"vote.html#d"+(2*u-1)}),fam("Role-play",function(u){return"roleplay.html#u"+u})]]
 ];
 if(exam)G.push(["Exam",[["revision.html","Exam revision"],["last24.html","Last 24 hours"]]]);
 function item(l){if(l.fam)return'<div class="fam"><span class="fl">'+l.fam+'</span><span class="fc">'+l.f.map(function(f,i){return'<a href="'+f+'" aria-label="'+l.fam+', Unit '+RM[i+1]+'">'+RM[i+1]+'</a>'}).join("")+'</span></div>';return'<a href="'+l[0]+'">'+l[1]+'</a>'}

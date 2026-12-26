@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GE3791 Unit IV role-play</title>
+<title>GE3791 Role-play</title>
 <style>
 :root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--c:#14877c}
 @media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
@@ -15,7 +15,8 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid 
 .fs b{display:block;margin-top:8px}
 </style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
 <main>
-<p class="sub"><a href="index.html">← Course home</a> · <a href="story.html#e4">Campus story</a> · <a href="vote.html">Class vote</a></p>
+<p class="sub"><a href="index.html">← Course home</a> · <a id="lst" href="story.html#e4">Campus story</a> · <a href="vote.html">Class vote</a></p>
+<p class="sub" id="uc" role="group" aria-label="Choose unit"></p>
 <h1 id="h"></h1>
 <div class="sub"><button type="button" id="tt" aria-pressed="false">தமிழ் on / off</button></div>
 <p id="intro"></p>
@@ -28,10 +29,11 @@ textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid 
 <p class="sub" id="pv"></p>
 <p><button type="button" id="clr">Clear my notes</button> <span class="sub" id="sv" aria-live="polite"></span></p>
 </main>
-<script src="roleplay-data.js?v=20261226a"></script>
+<script src="roleplay-data.js?v=20261226a"></script><script src="roleplay-data2.js?v=20261226h"></script>
 <script>
 (function(){
-var R=window.RP||{},K='hve_rp',tamil=false,S={role:'',a2:'',f:['','','',''],c:[],a5:''};
+var UN=+((/#u([1-5])/.exec(location.hash)||[0,4])[1])||4,RM=['','I','II','III','IV','V'];
+var R=Object.assign({},window.RP||{},UN===4?{}:((window.RPS||{})[UN]||{})),K=UN===4?'hve_rp':'hve_rp'+UN,tamil=false,S={role:'',a2:'',f:['','','',''],c:[],a5:''};
 try{tamil=localStorage.getItem('hve_vta')==='1'}catch(e){}
 try{var s=JSON.parse(localStorage.getItem(K)||'null');if(s)S=Object.assign(S,s)}catch(e){}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -40,6 +42,9 @@ function put(id,k){document.getElementById(id).innerHTML=two(k)}
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}document.getElementById('sv').textContent='Saved on this phone.'}
 function apply(){document.body.classList.toggle('t',tamil);document.getElementById('tt').setAttribute('aria-pressed',tamil)}
 put('h','Title');put('intro','Intro');put('safe','Safety note');put('s1','Step 1');put('s2','Step 2');put('f2','Step 2 frame');put('s3','Step 3');put('f3','Step 3 frame');put('s4','Step 4');put('s5','Step 5');put('f5','Step 5 frame');put('pv','Privacy line');
+var uc=document.getElementById('uc');uc.innerHTML='Unit: '+[1,2,3,4,5].map(function(u){return u===UN?'<b>'+RM[u]+'</b>':'<a href="roleplay.html#u'+u+'">'+RM[u]+'</a>'}).join(' · ');
+document.getElementById('lst').href='story.html#e'+UN;
+window.addEventListener('hashchange',function(){location.reload()});
 var ROLES=['Role: Junior','Role: Senior','Role: Committee','Role: Friend','Role: Observer'];
 document.getElementById('roles').innerHTML=ROLES.map(function(k,i){return '<label><input type="radio" name="role" value="'+i+'"'+(S.role===String(i)?' checked':'')+'><span>'+two(k)+'</span></label>'}).join('');
 var steps=(R['Four steps']||{en:'',ta:''}),en=steps.en.split(' | '),ta=steps.ta.split(' | ');
@@ -55,5 +60,5 @@ apply();
 })();
 </script>
 <script src="track.js?v=20261111b"></script>
-<script src="nav.js?v=20261226g"></script>
+<script src="nav.js?v=20261226h"></script>
 </body></html>

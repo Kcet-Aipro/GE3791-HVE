@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Tamil glossary</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--c:#14877c}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{color:var(--mut)}
+.safe{background:#fff7e0;color:#4a3b00;border-radius:10px;padding:10px 14px;font-size:16px}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}input[type=radio],input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--navy)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:70px;margin:4px 0}
+.fs b{display:block;margin-top:8px}
+
+select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin:4px 0 8px;max-width:100%}
+.out{min-height:170px;font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}a.btn{display:inline-block;text-decoration:none;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);font-weight:700}
+.big{background:var(--navy);color:#fff}@media(prefers-color-scheme:dark){.big{color:#10151f}}.tb{width:100%;border-collapse:collapse}.tb td,.tb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:16px}.cp{background:#fff7e0;color:#4a3b00;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:16px}
+
+input[type=search]{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.chip{display:inline-block;margin:4px 4px 4px 0;padding:6px 12px;border:2px solid var(--navy);border-radius:20px;background:var(--card);color:var(--navy);font-weight:700;font-size:16px;cursor:pointer}.chip[aria-pressed=true]{background:var(--navy);color:#fff}
+.w b{color:var(--navy)}.w{border-bottom:1px solid var(--line);padding:8px 0}.w .tm{font-size:1.05em}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a></p>
+<h1 id="h"></h1><p id="lead"></p>
+<input type="search" id="q" aria-label="Search a word"><div id="chips" role="group" aria-label="Unit"></div>
+<div class="card" id="list"></div>
+</main>
+<script src="mindmap-data.js"></script>
+<script src="coach-data.js?v=20261226h"></script>
+<script>
+(function(){
+var D=window.GLOSSD,M=window.MAPS||{},RM=['','I','II','III','IV','V'],cur=0,q='';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(k){return esc(D[k].en)+'<span class="ta"> · '+esc(D[k].ta)+'</span>'}
+document.getElementById('h').innerHTML=two('title');document.getElementById('lead').innerHTML=two('lead');
+document.getElementById('q').placeholder=D.search.en;
+var all=[];for(var u=1;u<=5;u++){((M[u]||{}).branches||[]).forEach(function(b){b.leaves.forEach(function(l){all.push({u:u,en:l.en,ta:l.ta,m:l.m})})})}
+function chips(){document.getElementById('chips').innerHTML=[0,1,2,3,4,5].map(function(u){return '<button type="button" class="chip" data-u="'+u+'" aria-pressed="'+(u===cur)+'">'+(u?'Unit '+RM[u]:D.all.en)+'</button>'}).join('')}
+function draw(){var t=q.toLowerCase(),r=all.filter(function(w){return(!cur||w.u===cur)&&(!t||(w.en+' '+w.ta+' '+w.m).toLowerCase().indexOf(t)>=0)});
+ document.getElementById('list').innerHTML=r.length?r.map(function(w){return '<div class="w"><b>'+esc(w.en)+'</b> <span class="ta tm" style="display:inline">· '+esc(w.ta)+'</span> <span class="sub">(Unit '+RM[w.u]+')</span><div class="sub">'+esc(w.m)+'</div></div>'}).join(''):'<p>'+two('none')+'</p>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.chip');if(b){cur=+b.getAttribute('data-u');chips();draw()}});
+document.getElementById('q').oninput=function(){q=this.value;draw()};
+chips();draw();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+<script src="nav.js?v=20261226h"></script>
+</body></html>
