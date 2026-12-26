@@ -40,7 +40,9 @@ h+='<div class="card"><h2>'+bi('Think and write','சிந்தித்து
 /* materials and exam */
 var mat='';if(MAT.folder)mat='<a class="btn" href="https://drive.google.com/drive/folders/'+MAT.folder+'" target="_blank" rel="noopener">Class slides and handouts (Google Drive, view only) · வகுப்பு slides மற்றும் handouts (Google Drive, பார்க்க மட்டும்)</a>';
 var ex=(window.hveExamOn&&hveExamOn())?'<a class="btn" href="revision.html#u'+u+'">Exam revision for this unit</a>':'';
-if(mat||ex)h+='<div class="card"><h2>'+bi('Materials','பாடப் பொருட்கள்')+'</h2><div class="row">'+mat+ex+'</div></div>';
+var fl=(MAT.files||[]).map(function(f){return '<li><a href="https://drive.google.com/file/d/'+f.id+'/view" target="_blank" rel="noopener">'+esc(f.t)+'</a> <span class="sub">('+esc(f.kind)+', '+esc(f.mb)+')</span></li>'}).join('');
+var fl_html=fl?'<ul>'+fl+'</ul>':'';if(fl&&!mat)mat='';
+if(mat||ex)h+='<div class="card"><h2>'+bi('Materials','பாடப் பொருட்கள்')+'</h2><p class="sub">Opens in Google Drive, view only. Large slide files need Wi-Fi.</p>'+fl_html+'<div class="row">'+mat+ex+'</div></div>';
 /* nav */
 h+='<div class="row nx"><a class="btn" href="'+(u>1?'unit'+(u-1)+'.html':'syllabus.html')+'">← '+(u>1?'Unit '+ROM[u-1]:'Syllabus')+'</a><a class="btn" href="javascript:window.print()">Print this unit</a><a class="btn p" href="'+(u<5?'unit'+(u+1)+'.html':'orientation.html?mode=end')+'">'+(u<5?'Unit '+ROM[u+1]+' →':'End check →')+'</a></div>';
 app.innerHTML=h;

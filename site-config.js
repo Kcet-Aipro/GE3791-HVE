@@ -1,20 +1,21 @@
 /* GE3791 site settings. EACH NEW COHORT: edit only this file (see README.md). */
 window.SITE = {
   siteUrl: location.origin + "/" + location.pathname.split("/")[1] + "/",   /* read from the address the page is opened at, so the same file works on every copy */
-  cohort: "2026–27",
-  examDate: "2026-11-18",          // yyyy-mm-dd
-  examLabel: "18 November 2026",
+  cohort: "2027–28",
+  examDate: "2027-11-18",          // yyyy-mm-dd
+  examLabel: "November 2027 (tentative)",
+  tentative: true,                 // true until the approved academic calendar is published: shows "tentative" beside dates; set false then
   examSession: "FN",
-  semesterLine: "B.E. Mechanical Engineering, Semester VII, 2026–2027",
-  teachStart: "2026-07-01",        // yyyy-mm-dd, first lecture
-  teachEnd: "2026-10-05",          // yyyy-mm-dd, last lecture
-  teachLabel: "01 Jul 2026 to 05 Oct 2026",
+  semesterLine: "B.E. Mechanical Engineering, Semester VII, 2027–2028",
+  teachStart: "2027-07-02",        // yyyy-mm-dd, first lecture
+  teachEnd: "2027-10-04",          // yyyy-mm-dd, last lecture
+  teachLabel: "02 Jul 2027 to 04 Oct 2027",
   lectureDays: "Monday, Wednesday and Friday",
-  assessWeeks: "10–16 Aug and 14–20 Sep",
-  holidayNote: "Gandhi Jayanti (Friday 02 Oct) is a holiday.",
+  assessWeeks: "09–15 Aug and 13–19 Sep",
+  holidayNote: "Holidays will be added from the approved academic calendar.",
   youSaid: [],                     // faculty edits: [{said:"Slides too fast", did:"Added a 2-minute recap each class"}]  (shows up to two on the home page)
-  nextCohort: "July 2027",         // shown in the banner between cohorts
-  updated: "10 Nov 2026",
+  nextCohort: "July 2028",         // shown in the banner between cohorts
+  updated: "26 Dec 2026",
   practiceBatches: ["practice-data-b1.js","practice-data-b2.js","practice-data-b3.js"],            // add "practice-data-b1.js" etc. to switch on each reviewed question batch
   examMode: "auto",               // "auto" = the Exam group and exam section appear 21 days before the exam date; true = always on; false = always off
   openers: true,                  // set true to show the golden circle opener (why, how, what) inside each unit card

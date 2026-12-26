@@ -40,5 +40,5 @@ if(home&&!rd("hve_diag")&&rd("hve_fv")!=="1"){var t=document.getElementById("tod
 }
 function go(){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot()}
 if(window.SITE&&window.hveExamOn)return go();
-var s=document.createElement("script");s.src="site-config.js?v=20261226b";s.onload=go;s.onerror=go;document.head.appendChild(s);
+var s=document.createElement("script");s.src="site-config.js?v=20261226d";s.onload=go;s.onerror=go;document.head.appendChild(s);
 })();
