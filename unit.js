@@ -10,37 +10,37 @@ function bi(en,ta){return '<span class="bi"><span class="en">'+esc(en)+'</span>'
 document.documentElement.style.setProperty("--c","var("+COL[u]+")");
 var O=(window.OPENERS||{})[u]||{},M=((window.MAPS||{})[u])||null,MAT=(window.MATERIALS||{})[u]||{};
 var h='';
-h+='<div class="hd"><span class="sub">Unit '+ROM[u]+' · R2021 syllabus</span><h1>'+esc(D.name)+'</h1><p class="sub">6 + 1 practice periods · no marks in the practice period</p></div>';
+h+='<div class="hd"><span class="sub">Unit '+ROM[u]+' · R2021 syllabus</span><h1>'+esc(D.name)+'</h1><p class="sub">'+bi('6 + 1 practice periods · no marks in the practice period','6 + 1 practice periods · practice period-ல் மதிப்பெண் கிடையாது')+'</p></div>';
 /* period strip */
 var UP=rd("hve_up",{}),st=UP[u]||[0,0,0,0,0,0,0];
-h+='<div class="card"><h2>My periods</h2><p class="sub">Tick each period when it is done. It stays on this phone.</p><div class="strip7" id="s7"></div><p class="sub" id="s7t"></p></div>';
+h+='<div class="card"><h2>'+bi('My periods','என் periods')+'</h2><p class="sub">'+bi('Tick each period when it is done. It stays on this phone.','ஒவ்வொரு period முடிந்ததும் tick செய்யுங்கள். இது உங்கள் phone-லேயே இருக்கும்.')+'</p><div class="strip7" id="s7"></div><p class="sub" id="s7t"></p></div>';
 /* today's path */
-h+='<div class="card path"><h2>Today\'s path</h2><div class="step"><b class="n">1</b><div><b>Read</b> the topics in plain words below (about 3 minutes).</div></div><div class="step"><b class="n">2</b><div><b>Do</b> the campus story and the class vote together.</div></div><div class="step"><b class="n">3</b><div><b>Check</b> yourself with five questions.</div></div></div>';
+h+='<div class="card path"><h2>'+bi('Today\'s path','இன்றைய பாதை')+'</h2><div class="step"><b class="n">1</b><div>'+bi('Read the topics in plain words below (about 3 minutes).','கீழே உள்ள topics-ஐ எளிய வார்த்தைகளில் படியுங்கள் (சுமார் 3 நிமிடம்).')+'</div></div><div class="step"><b class="n">2</b><div>'+bi('Do the campus story and the class vote together.','campus story-யையும் class vote-ஐயும் சேர்ந்து செய்யுங்கள்.')+'</div></div><div class="step"><b class="n">3</b><div>'+bi('Check yourself with five questions.','ஐந்து கேள்விகளால் உங்களைச் சோதித்துக் கொள்ளுங்கள்.')+'</div></div></div>';
 /* opener */
 var L=[["hook","Start with this"],["why","Why it matters"],["how","How we will learn"],["what","What you must know"]];
 if(O.hook){h+='<div class="card"><h2>Why, how, what</h2>'+L.map(function(x){var p=O[x[0]];return p?'<p><b>'+x[1]+'</b><br>'+bi(p.en,p.ta)+'</p>':''}).join("")+(O.rem?'<p class="rem"><b>Remember this</b><br>'+bi(O.rem.en,O.rem.ta)+'</p>':'')+'</div>'}
 /* topics */
-h+='<div class="card"><h2>Topics in plain words</h2><p class="sub">These are the topics from the syllabus. Open each one.</p>'+D.topics.map(function(t){return '<details class="tp"><summary>'+esc(t.t)+'</summary><p>'+bi(t.p,t.ta)+'</p></details>'}).join("")+'</div>';
+h+='<div class="card"><h2>'+bi('Topics in plain words','எளிய வார்த்தைகளில் topics')+'</h2><p class="sub">'+bi('These are the topics from the syllabus. Open each one.','இவை syllabus-ல் உள்ள topics. ஒவ்வொன்றையும் திறந்து பாருங்கள்.')+'</p>'+D.topics.map(function(t){return '<details class="tp"><summary>'+esc(t.t)+'</summary><p>'+bi(t.p,t.ta)+'</p></details>'}).join("")+'</div>';
 /* key terms */
 if(M){var lv=[];M.branches.forEach(function(b){b.leaves.forEach(function(l){lv.push(l)})});
  h+='<div class="card"><h2>Key words <span class="sub">· முக்கிய சொற்கள்</span></h2><p class="sub">Tap the speaker to listen.</p>'+lv.map(function(l,i){return '<div class="kw"><div><b>'+esc(l.en)+'</b> <span class="ta" lang="ta">'+esc(l.ta)+'</span><br><span class="sub">'+esc(l.m)+'</span></div><button type="button" class="lis" data-i="'+i+'" aria-label="Listen to '+esc(l.en)+'">🔊</button></div>'}).join("")+'</div>';
  var LV=lv}
 /* reading */
-var R=D.reading;
-h+='<div class="card"><h2>Reading text</h2><p><b>'+esc(R.book)+'</b></p><p>'+esc(R.idea)+'</p><p class="sub">Get the excerpt from your teacher or the library. These questions help you read it.</p><p><b>Before you read</b></p><ul>'+R.before.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><p><b>While you read</b></p><ul>'+R.while.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul><p><b>After you read</b></p><ul>'+R.after.map(function(x){return '<li>'+esc(x)+'</li>'}).join("")+'</ul></div>';
+var R=D.reading,RT=R.ta||{};
+h+='<div class="card"><h2>'+bi('Reading text','படிக்க வேண்டிய text')+'</h2><p><b>'+esc(R.book)+'</b></p><p>'+bi(R.idea,RT.idea)+'</p><p class="sub">'+bi('Get the excerpt from your teacher or the library. These questions help you read it.','excerpt-ஐ ஆசிரியரிடமோ library-யிலோ பெறுங்கள். படிக்க இந்தக் கேள்விகள் உதவும்.')+'</p>'+[['Before you read','படிப்பதற்கு முன்','before'],['While you read','படிக்கும் போது','while'],['After you read','படித்த பின்','after']].map(function(g){return '<p><b>'+bi(g[0],g[1])+'</b></p><ul>'+R[g[2]].map(function(x,i){return '<li>'+bi(x,RT[g[2]]&&RT[g[2]][i])+'</li>'}).join('')+'</ul>'}).join('')+'</div>';
 /* do together */
 var ST=window.STORY,VO=window.VOTE||[],vs=VO.filter(function(d){return d.u===u});
 var epT=ST&&ST.episodes&&ST.episodes[u-1]&&ST.episodes[u-1].t;
-h+='<div class="card"><h2>Do together</h2><div class="row"><a class="btn p" href="story.html#e'+u+'">Campus story, episode '+u+'</a>'+vs.map(function(d){return '<a class="btn" href="vote.html#d'+d.id+'">Vote: '+esc(d.t)+'</a>'}).join("")+(u===4?'<a class="btn" href="roleplay.html">Private role-play</a>':'')+(S.maps===true?'<a class="btn" href="mindmap.html#u'+u+'">Concept map</a>':'')+'</div></div>';
+h+='<div class="card"><h2>'+bi('Do together','சேர்ந்து செய்யுங்கள்')+'</h2><div class="row"><a class="btn p" href="story.html#e'+u+'">Campus story, episode '+u+'</a>'+vs.map(function(d){return '<a class="btn" href="vote.html#d'+d.id+'">Vote: '+esc(d.t)+'</a>'}).join("")+(u===4?'<a class="btn" href="roleplay.html">Private role-play</a>':'')+(S.maps===true?'<a class="btn" href="mindmap.html#u'+u+'">Concept map</a>':'')+'</div></div>';
 /* quiz */
-h+='<div class="card"><h2>Check yourself: 5 questions</h2><p class="sub">Practice only. Nothing is marked.</p><div id="qz"></div></div>';
+h+='<div class="card"><h2>'+bi('Check yourself: 5 questions','உங்களைச் சோதியுங்கள்: 5 கேள்விகள்')+'</h2><p class="sub">'+bi('Practice only. Nothing is marked.','பயிற்சி மட்டும். மதிப்பெண் எதுவும் கிடையாது.')+'</p><div id="qz"></div></div>';
 /* reflection */
 var RF=rd("hve_ur",{});
-h+='<div class="card"><h2>Think and write</h2><p>'+(O.ref?bi(O.ref.en,O.ref.ta):'What is one idea from this unit that you will use in daily life?')+'</p><textarea id="rf" rows="4" aria-label="My reflection" placeholder="Write here. Do not write names. It stays on this phone."></textarea><div class="row"><button type="button" id="rfs">Save</button><span class="sub" id="rfm"></span></div></div>';
+h+='<div class="card"><h2>'+bi('Think and write','சிந்தித்து எழுதுங்கள்')+'</h2><p>'+(O.ref?bi(O.ref.en,O.ref.ta):'What is one idea from this unit that you will use in daily life?')+'</p><textarea id="rf" rows="4" aria-label="My reflection" placeholder="Write here. Do not write names. It stays on this phone. · இங்கே எழுதுங்கள். பெயர்கள் எழுத வேண்டாம். இது உங்கள் phone-லேயே இருக்கும்."></textarea><div class="row"><button type="button" id="rfs">Save</button><span class="sub" id="rfm"></span></div></div>';
 /* materials and exam */
-var mat='';if(MAT.folder)mat='<a class="btn" href="https://drive.google.com/drive/folders/'+MAT.folder+'" target="_blank" rel="noopener">Class slides and handouts (Google Drive, view only)</a>';
+var mat='';if(MAT.folder)mat='<a class="btn" href="https://drive.google.com/drive/folders/'+MAT.folder+'" target="_blank" rel="noopener">Class slides and handouts (Google Drive, view only) · வகுப்பு slides மற்றும் handouts (Google Drive, பார்க்க மட்டும்)</a>';
 var ex=(window.hveExamOn&&hveExamOn())?'<a class="btn" href="revision.html#u'+u+'">Exam revision for this unit</a>':'';
-if(mat||ex)h+='<div class="card"><h2>Materials</h2><div class="row">'+mat+ex+'</div></div>';
+if(mat||ex)h+='<div class="card"><h2>'+bi('Materials','பாடப் பொருட்கள்')+'</h2><div class="row">'+mat+ex+'</div></div>';
 /* nav */
 h+='<div class="row nx"><a class="btn" href="'+(u>1?'unit'+(u-1)+'.html':'syllabus.html')+'">← '+(u>1?'Unit '+ROM[u-1]:'Syllabus')+'</a><a class="btn" href="javascript:window.print()">Print this unit</a><a class="btn p" href="'+(u<5?'unit'+(u+1)+'.html':'orientation.html?mode=end')+'">'+(u<5?'Unit '+ROM[u+1]+' →':'End check →')+'</a></div>';
 app.innerHTML=h;
@@ -57,7 +57,7 @@ var QZ=document.getElementById("qz");
 function loadQ(done){var list=(S.practiceBatches||[]).slice();(function next(){var f=list.shift();if(!f)return done();var s=document.createElement("script");s.src=f+"?v=20261112b";s.onload=next;s.onerror=next;document.head.appendChild(s)})()}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 loadQ(function(){var all=(window.PRACTICE||[]).concat(window.PRACTICE_ADD||[]).filter(function(q){return q.u===u});var Q=shuf(all).slice(0,5),i=0,ok=0;
- function draw(){if(i>=Q.length){var H=rd("hve_uq",{});H[u]=[ok,Q.length,new Date().toISOString().slice(0,10)];wr("hve_uq",H);QZ.innerHTML='<p><b>You got '+ok+' of '+Q.length+'.</b> '+(ok>=4?'Very good. Move on to the next unit or try the practice quiz.':'Read the topics again and try again. That is how learning works.')+'</p><div class="row"><button type="button" id="qa">Try five new questions</button></div>';document.getElementById("qa").onclick=function(){Q=shuf(all).slice(0,5);i=0;ok=0;draw()};return}
+ function draw(){if(i>=Q.length){var H=rd("hve_uq",{});H[u]=[ok,Q.length,new Date().toISOString().slice(0,10)];wr("hve_uq",H);QZ.innerHTML='<p><b>You got '+ok+' of '+Q.length+'.</b> '+(ok>=4?'Very good. Move on to the next unit or try the practice quiz.':'Read the topics again and try again. That is how learning works.')+'<span class="ta" lang="ta" style="display:block">'+(ok>=4?'மிகவும் நல்லது. அடுத்த unit-க்குச் செல்லுங்கள் அல்லது practice quiz முயற்சிக்கவும்.':'topics-ஐ மீண்டும் படித்து மறுபடியும் முயற்சிக்கவும். கற்றல் இப்படித்தான் நடக்கும்.')+'</span>'+'</p><div class="row"><button type="button" id="qa">Try five new questions</button></div>';document.getElementById("qa").onclick=function(){Q=shuf(all).slice(0,5);i=0;ok=0;draw()};return}
   var q=Q[i],idx=shuf([0,1,2,3].slice(0,q.o.length));QZ.innerHTML='<p class="sub">Question '+(i+1)+' of '+Q.length+'</p><div class="q"><b>'+esc(q.q)+'</b>'+idx.map(function(k){return '<button type="button" class="o" data-k="'+k+'">'+esc(q.o[k])+'</button>'}).join("")+'</div><div id="fb"></div>';
   [].forEach.call(QZ.querySelectorAll(".o"),function(b){b.onclick=function(){var k=+b.getAttribute("data-k"),c=k===q.a;if(c)ok++;[].forEach.call(QZ.querySelectorAll(".o"),function(x){x.disabled=true;if(+x.getAttribute("data-k")===q.a)x.classList.add("ok")});if(!c)b.classList.add("bad");document.getElementById("fb").innerHTML='<div class="ex">'+(c?"Correct. ":"Not quite. ")+esc(q.e||"")+'</div><div class="row"><button type="button" class="p" id="nq">'+(i+1<Q.length?"Next":"Finish")+'</button></div>';document.getElementById("nq").onclick=function(){i++;draw()}}})}
  if(!Q.length){QZ.textContent="Questions for this unit are not available yet.";return}draw()});
