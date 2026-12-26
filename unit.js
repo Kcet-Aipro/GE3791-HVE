@@ -40,9 +40,15 @@ h+='<div class="card"><h2>'+bi('Think and write','சிந்தித்து
 /* materials and exam */
 var mat='';if(MAT.folder)mat='<a class="btn" href="https://drive.google.com/drive/folders/'+MAT.folder+'" target="_blank" rel="noopener">Class slides and handouts (Google Drive, view only) · வகுப்பு slides மற்றும் handouts (Google Drive, பார்க்க மட்டும்)</a>';
 var ex=(window.hveExamOn&&hveExamOn())?'<a class="btn" href="revision.html#u'+u+'">Exam revision for this unit</a>':'';
-var fl=(MAT.files||[]).map(function(f){return '<li><a href="https://drive.google.com/file/d/'+f.id+'/view" target="_blank" rel="noopener">'+esc(f.t)+'</a> <span class="sub">('+esc(f.kind)+', '+esc(f.mb)+')</span></li>'}).join('');
+var fl=(MAT.files||[]).map(function(f,i){return '<li><b>'+esc(f.t)+'</b> <span class="sub">('+esc(f.kind)+', '+esc(f.mb)+')</span><div class="row"><button type="button" class="btn vbtn" data-f="'+f.id+'" data-i="'+i+'" data-t="'+esc(f.t)+'">'+bi('View here','இங்கே பார்க்க')+'</button> <a class="btn" href="https://drive.google.com/file/d/'+f.id+'/view" target="_blank" rel="noopener">'+bi('Open in Drive','Drive-ல் திறக்க')+'</a></div><div id="vf'+i+'" class="vfr" hidden></div></li>'}).join('');
 var fl_html=fl?'<ul>'+fl+'</ul>':'';if(fl&&!mat)mat='';
-if(mat||ex)h+='<div class="card"><h2>'+bi('Materials','பாடப் பொருட்கள்')+'</h2><p class="sub">Opens in Google Drive, view only. Large slide files need Wi-Fi.</p>'+fl_html+'<div class="row">'+mat+ex+'</div></div>';
+if(mat||ex)h+='<div class="card"><h2>'+bi('Materials','பாடப் பொருட்கள்')+'</h2><p class="sub">Tap View here to read on this page, or open in Google Drive. View only. Large slide files need Wi-Fi.</p>'+fl_html+'<div class="row">'+mat+ex+'</div></div>';
+
+/* in-page viewer for slides and handouts */
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button.vbtn");if(!b)return;var box=document.getElementById("vf"+b.getAttribute("data-i"));if(!box)return;
+ var open=!box.hidden;document.querySelectorAll(".vfr").forEach(function(x){x.hidden=true;x.innerHTML=""});document.querySelectorAll("button.vbtn").forEach(function(x){x.innerHTML=x.__h||x.innerHTML;x.__h=x.__h});
+ if(open)return;if(!b.__h)b.__h=b.innerHTML;
+ box.innerHTML='<iframe src="https://drive.google.com/file/d/'+b.getAttribute("data-f")+'/preview" title="'+b.getAttribute("data-t")+'" loading="lazy" allow="autoplay" style="width:100%;height:72vh;min-height:360px;border:1px solid #c9d3e6;border-radius:10px;background:#fff"></iframe><p class="sub">If it does not load, tap Open in Drive. · ஏற்றவில்லை என்றால் Open in Drive தட்டவும்.</p>';box.hidden=false;box.scrollIntoView({block:"nearest"})});
 /* nav */
 h+='<div class="row nx"><a class="btn" href="'+(u>1?'unit'+(u-1)+'.html':'syllabus.html')+'">← '+(u>1?'Unit '+ROM[u-1]:'Syllabus')+'</a><a class="btn" href="javascript:window.print()">Print this unit</a><a class="btn p" href="'+(u<5?'unit'+(u+1)+'.html':'orientation.html?mode=end')+'">'+(u<5?'Unit '+ROM[u+1]+' →':'End check →')+'</a></div>';
 app.innerHTML=h;
