@@ -34,7 +34,7 @@
   <a class="solo" href="passport.html">My passport</a>
 </nav>
 <script>document.addEventListener("click",function(e){var n=document.querySelectorAll(".nav .dd[open]");for(var i=0;i<n.length;i++){if(!n[i].contains(e.target)||(e.target.tagName==="A"))n[i].removeAttribute("open")}});</script>
-<script>document.addEventListener("DOMContentLoaded",function(){try{var on=window.hveExamOn&&hveExamOn();if(!on){var x=document.querySelectorAll("[data-exam]");for(var i=0;i<x.length;i++)x[i].hidden=true}for(var u=1;u<=5;u++){var c=document.getElementById("unit-"+u);if(c){var l=document.createElement("p");l.innerHTML='<a href="unit'+u+'.html"><b>Open the Unit '+u+' page →</b></a>';c.appendChild(l)}}}catch(e){}})</script>
+<script>document.addEventListener("DOMContentLoaded",function(){try{for(var u=1;u<=5;u++){var c=document.getElementById("unit-"+u);if(c){var l=document.createElement("p");l.innerHTML='<a href="unit'+u+'.html"><b>Open the Unit '+u+' page →</b></a>';c.appendChild(l)}}}catch(e){}})</script>
 <main>
 <section id="cohortbanner" class="exam" hidden aria-live="polite"></section>
 <section class="hero" aria-labelledby="h1">
@@ -231,7 +231,7 @@
 <script src="site-config.js?v=20261226d"></script>
 <script src="today.js?v=20261225a" defer></script>
 <script src="offline.js?v=20261225a" defer></script>
-<script src="nav.js?v=20261226i" defer></script>
+<script src="nav.js?v=20261226j" defer></script>
 <script src="openers-data.js?v=20261226a" defer></script>
 <script src="openers.js?v=20261226a" defer></script>
 <script src="track.js?v=20261111b"></script>
@@ -258,7 +258,7 @@
   var b = document.getElementById('cohortbanner'), links = '<div class="go"><a href="revision.html">Revision</a><a href="practice.html">Practice quiz</a><a href="quiz.html">Case quiz</a>' + (S.maps === true ? '<a href="mindmap.html">Concept maps</a>' : '') + '</div>';
   if (b && d < 0) {
     b.innerHTML = '<h2>This course has finished for the ' + S.cohort + ' cohort</h2><p>The next cohort begins in ' + (S.nextCohort || 'the next semester') + '. You can still use the revision pages, quizzes and concept maps below.</p>' + links;
-    b.hidden = false; var ex = document.getElementById('examsec'); if (ex) ex.hidden = true;
+    b.hidden = false;
   } else if (b && ts && t0 < ts) {
     b.innerHTML = '<h2>Classes begin on ' + S.teachLabel.split(' to ')[0] + (S.tentative ? ' (tentative)' : '') + '</h2><p>' + (S.tentative ? 'Dates will be confirmed when the college publishes the approved academic calendar. ' : '') + 'Look around the course, then come back on the first day. The ' + S.cohort + ' cohort starts here.</p>' + links;
     b.hidden = false;

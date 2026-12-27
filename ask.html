@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Ask my teacher</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--c:#14877c}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{color:var(--mut)}
+.safe{background:#fff7e0;color:#4a3b00;border-radius:10px;padding:10px 14px;font-size:16px}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}input[type=radio],input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--navy)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:70px;margin:4px 0}
+.fs b{display:block;margin-top:8px}
+
+select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin:4px 0 8px;max-width:100%}
+.out{min-height:170px;font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}a.btn{display:inline-block;text-decoration:none;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);font-weight:700}
+.big{background:var(--navy);color:#fff}@media(prefers-color-scheme:dark){.big{color:#10151f}}.tb{width:100%;border-collapse:collapse}.tb td,.tb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:16px}.cp{background:#fff7e0;color:#4a3b00;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:16px}
+.cnt{font-size:14px;color:var(--mut);text-align:right}.dl{border-bottom:1px solid var(--line);padding:6px 0;font-size:16px}textarea{min-height:130px}
+</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="coach.html">AI Coach</a> · <a href="agent.html">Class agent</a> · <a href="join.html">Join page</a></p>
+<h1 id="h"></h1><p id="lead"></p>
+<div class="card" id="gate" hidden></div>
+<div class="card" id="form" hidden></div>
+<div class="card" id="mine" hidden></div>
+</main>
+<script src="unit-data.js?v=20261226c"></script>
+<script>
+(function(){
+var T={
+ title:["Ask my teacher","என் ஆசிரியரிடம் கேளுங்கள்"],
+ lead:["Stuck on something? Write your doubt here. Your teacher reads it in the class register and may reply on your Join page.","எதாவது புரியவில்லையா? உங்கள் சந்தேகத்தை இங்கே எழுதுங்கள். உங்கள் ஆசிரியர் class register-ல் படித்து, உங்கள் Join page-ல் பதில் தரலாம்."],
+ tip:["Before you ask: try the AI Coach or the Class agent. Then ask your teacher what is still unclear.","கேட்கும் முன்: AI Coach அல்லது Class agent-ஐ முயற்சி செய்யுங்கள். இன்னும் புரியாததை ஆசிரியரிடம் கேளுங்கள்."],
+ nj:["Join your class first, so your teacher knows who is asking.","முதலில் உங்கள் class-ல் join செய்யுங்கள்; அப்போது யார் கேட்கிறார்கள் என்று ஆசிரியருக்குத் தெரியும்."],
+ jb:["Join your class","உங்கள் class-ல் join செய்யுங்கள்"],
+ un:["About which unit?","எந்த unit பற்றி?"],
+ gen:["Not about one unit","ஒரு unit பற்றி அல்ல"],
+ tx:["My doubt (one question at a time, up to 500 letters)","என் சந்தேகம் (ஒரு நேரத்தில் ஒரு கேள்வி, 500 எழுத்துகள் வரை)"],
+ ck:["I have not written any phone number, address or other people's names.","தொலைபேசி எண், முகவரி, மற்றவர்களின் பெயர்கள் எதுவும் நான் எழுதவில்லை."],
+ sd:["Send to my teacher","ஆசிரியருக்கு அனுப்பு"],
+ ok:["Sent. Your teacher will read it. A reply, if any, appears on your Join page.","அனுப்பப்பட்டது. ஆசிரியர் படிப்பார். பதில் இருந்தால் உங்கள் Join page-ல் தெரியும்."],
+ wt:["Saved on your phone. It will be sent when you are online.","உங்கள் போனில் சேமிக்கப்பட்டது. Online வந்ததும் அனுப்பப்படும்."],
+ lm:["You can send up to 5 doubts a day. Please try again tomorrow.","ஒரு நாளைக்கு 5 சந்தேகங்கள் வரை அனுப்பலாம். நாளை மீண்டும் முயற்சி செய்யுங்கள்."],
+ nd:["Please write your doubt and tick the box.","சந்தேகத்தை எழுதி, பெட்டியில் tick செய்யுங்கள்."],
+ mn:["My recent doubts","என் சமீபத்திய சந்தேகங்கள்"]};
+var RM=['','I','II','III','IV','V'],U=window.UNITS||{};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(k){return esc(T[k][0])+'<span class="ta"> · '+esc(T[k][1])+'</span>'}
+function $(i){return document.getElementById(i)}
+function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function ymd(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
+$('h').innerHTML=two('title');$('lead').innerHTML=two('lead');
+function joined(){var j=rd('hve_join',null);return !!(j&&j.reg&&j.tok)}
+function drawMine(){var L=rd('hve_dl',[]);if(!L.length){$('mine').hidden=true;return}$('mine').hidden=false;
+ $('mine').innerHTML='<h2>'+two('mn')+'</h2>'+L.slice(-8).reverse().map(function(x){return '<div class="dl"><span class="sub">'+esc(x.d)+' · '+(x.u?'Unit '+RM[x.u]:'General')+'</span><br>'+esc(x.a)+'</div>'}).join('')}
+function drawForm(){
+ if(!joined()){$('gate').hidden=false;$('form').hidden=true;$('gate').innerHTML='<p>'+two('nj')+'</p><a class="btn big" href="join.html">'+two('jb')+'</a>';return}
+ $('gate').hidden=true;$('form').hidden=false;
+ var us='<option value="0">'+esc(T.gen[0])+' · '+esc(T.gen[1])+'</option>'+[1,2,3,4,5].map(function(u){return '<option value="'+u+'">Unit '+RM[u]+' '+(U[u]?esc(U[u].name):'')+'</option>'}).join('');
+ $('form').innerHTML='<p class="sub">'+two('tip')+'</p><label style="display:block"><b>'+two('un')+'</b><select id="u">'+us+'</select></label><label style="display:block"><b>'+two('tx')+'</b><textarea id="t" maxlength="500" aria-label="My doubt"></textarea></label><div class="cnt" id="c">0 / 500</div><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="k"><span>'+two('ck')+'</span></label><div class="row"><button type="button" class="big" id="s">'+two('sd')+'</button></div><p id="m" aria-live="polite"></p>'}
+document.addEventListener('input',function(e){if(e.target.id==='t')$('c').textContent=e.target.value.length+' / 500'});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#s');if(!b)return;var t=$('t').value.trim(),m=$('m');
+ if(!t||!$('k').checked){m.innerHTML=two('nd');return}
+ var D=rd('hve_dq',{d:'',n:0});if(D.d!==ymd()){D={d:ymd(),n:0}}if(D.n>=5){m.innerHTML=two('lm');return}
+ if(!window.hveJoin){m.innerHTML=two('wt');return}
+ hveJoin.send({kind:'doubt',unit:+$('u').value||'',a:t});D.n++;try{localStorage.setItem('hve_dq',JSON.stringify(D))}catch(x){}
+ var L=rd('hve_dl',[]);L.push({d:ymd(),u:+$('u').value||0,a:t.slice(0,200)});try{localStorage.setItem('hve_dl',JSON.stringify(L.slice(-20)))}catch(x){}
+ $('t').value='';$('k').checked=false;$('c').textContent='0 / 500';m.innerHTML=two(navigator.onLine===false?'wt':'ok');drawMine()});
+drawForm();drawMine();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+<script src="nav.js?v=20261226j"></script>
+</body></html>

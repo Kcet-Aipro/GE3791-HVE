@@ -2,6 +2,7 @@
 window.SITE = {
   siteUrl: location.origin + "/" + location.pathname.split("/")[1] + "/",   /* read from the address the page is opened at, so the same file works on every copy */
   cohort: "2027–28",
+  notice: { en: "", ta: "", until: "" },   // announcement banner on every page. Write the English line and the Tamil line yourself; until = last day to show (yyyy-mm-dd). Leave en blank for no banner.
   examDate: "2027-11-18",          // yyyy-mm-dd
   examLabel: "November 2027 (tentative)",
   tentative: true,                 // true until the approved academic calendar is published: shows "tentative" beside dates; set false then
