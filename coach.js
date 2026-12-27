@@ -11,7 +11,7 @@ window.hveBuildPrompt=function(u,ti,iid,slow,mine){
  s+=it.p+'\nUse simple English with a few Thanglish words (Tamil written in English letters). Do not invent facts, laws or article numbers; if you are not sure, say so.';
  if(mine&&mine.trim())s+='\n\nMy answer:\n'+mine.trim();
  return s};
-window.hveCopy=function(text,done){
+window.hveCopy=function(text,d0){var done=function(ok){if(ok)try{localStorage.setItem('hve_ai','1')}catch(e){}d0(ok)};
  function fb(){var t=document.createElement('textarea');t.value=text;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);done(ok)}
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(function(){done(true)},fb);else fb()};
 if(!$('build'))return;

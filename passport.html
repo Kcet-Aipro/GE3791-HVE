@@ -12,7 +12,7 @@ main{max-width:680px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size
 .bar{height:10px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:#fff;border-radius:999px}
 .row{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.row:first-of-type{border-top:0}
 .st{display:flex;gap:6px;flex-wrap:wrap}.s{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:16px;color:var(--mut)}.s.on{color:#fff;border-color:transparent}
-.bd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.b{border:1px dashed var(--line);border-radius:10px;padding:8px;font-size:15px;color:var(--mut)}.b.on{border:2px solid var(--navy);color:var(--ink);background:var(--card)}
+.bd{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.b{border:1px dashed var(--line);border-radius:10px;padding:8px;font-size:15px;color:var(--mut)}.fr{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.fr select,.fr button{font:inherit;padding:9px;border-radius:8px}.fr button{border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700}.ck{display:flex;gap:10px;align-items:flex-start}.tb{width:100%;border-collapse:collapse}.tb td,.tb th{border:1px solid var(--line);padding:6px 8px;text-align:left}.tb tr.me{background:rgba(31,56,100,.14);font-weight:700}a.btn{display:inline-block;padding:9px 14px;border:2px solid var(--navy);border-radius:10px;text-decoration:none;font-weight:700}.b.on{border:2px solid var(--navy);color:var(--ink);background:var(--card)}
 .key{font-size:14px;color:var(--mut)}
 </style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
 <main>
@@ -21,10 +21,12 @@ main{max-width:680px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size
 <div class="rank" id="rank" aria-live="polite"></div>
 <div class="card"><h2>Stamps by unit</h2><div id="units"></div>
 <p class="key" id="key"></p></div>
-<div class="card"><h2>My badges</h2><div class="bd" id="badges"></div><p class="sub">Badges reward steady effort, not only high scores.<span class="ta">மதிப்பெண் மட்டுமல்ல, தொடர்ந்து முயற்சி செய்வதற்கே பேட்ஜ்.</span></p></div>
-<div class="card sub">Private. Everything is counted on this phone only. No names, no marks, no ranking against others. It cannot change your marks.<span class="ta">இது உங்கள் போனில் மட்டும். மதிப்பெண்ணில் எந்த மாற்றமும் இல்லை.</span></div>
+<div class="card" id="streak" style="font-size:19px"></div>
+<div class="card"><h2>My badges <span class="sub" id="bcount"></span></h2><div class="bd" id="badges"></div><p class="sub">Badges reward steady effort, not only high scores.<span class="ta">மதிப்பெண் மட்டுமல்ல, தொடர்ந்து முயற்சி செய்வதற்கே பேட்ஜ்.</span></p></div>
+<div class="card"><h2>Class board (optional)<span class="ta">Class board (விருப்பம்)</span></h2><div id="lb"></div></div>
+<div class="card sub">Private by default. Badges, streak and points are counted on this phone. The class board is optional, shows nicknames only, and cannot change your marks.<span class="ta">இயல்பாக இது தனிப்பட்டது. Badges, streak, points உங்கள் போனில் கணக்கிடப்படும். Class board விருப்பமானது, புனைப்பெயர் மட்டும் காட்டும், மதிப்பெண்ணை மாற்றாது.</span></div>
 </main>
-<script src="site-config.js?v=20261226d"></script>
+<script src="site-config.js?v=20261226d"></script><script src="badges.js?v=20261226j"></script><script src="join.js?v=20261226j"></script>
 <script>
 (function(){
 var S=window.SITE||{},mapsOn=S.maps===true;
@@ -48,15 +50,34 @@ document.getElementById('key').textContent='Stamps: '+stamps.map(function(s){ret
 var pc=total?got/total:0,r=pc>=.8?['Changemaker','மாற்றத்தை உருவாக்குபவர்']:pc>=.4?['Thinker','சிந்தனையாளர்']:['Seeker','தேடுபவர்'];
 var nxt=pc>=.8?'You have reached the top rank. Keep helping others.':pc>=.4?(Math.ceil(.8*total)-got)+' more stamps to Changemaker.':(Math.ceil(.4*total)-got)+' more stamps to Thinker.';
 document.getElementById('rank').innerHTML='<span class="sub" style="color:#dbe5f7">My rank</span><b>'+r[0]+'</b><span class="ta">'+r[1]+'</span><div class="bar" aria-hidden="true"><i style="width:'+Math.round(pc*100)+'%"></i></div>'+got+' of '+total+' stamps · '+nxt;
-/* badges */
-var days=(T.days||[]).slice().sort(),run=1,best=days.length?1:0;
-for(var i=1;i<days.length;i++){var a=new Date(days[i-1]),b=new Date(days[i]);run=Math.round((b-a)/864e5)===1?run+1:1;if(run>best)best=run}
-var allUnits=perUnit.every(function(n){return n>0});
-var B=[[got>0,'🌱 First step','Earned your first stamp'],[best>=3,'🔥 3-day streak','Three days in a row with Today\'s 10 minutes'],[mapsOn&&seenAll.filter(function(k){return /^u\dn\d+$/.test(k)}).length>=40,'🧭 Explorer','Opened 40 map words'],[allUnits,'🎯 All-rounder','A stamp in every unit'],[(function(){try{return JSON.parse(localStorage.getItem('hve_exit')||'[]').length>=3}catch(e){return false}})(),'📝 Reflector','Wrote three exit tickets']];
-document.getElementById('badges').innerHTML=B.map(function(x){return '<div class="b'+(x[0]?' on':'')+'"><b>'+x[1]+'</b><br>'+x[2]+(x[0]?'':' (not yet)')+'</div>'}).join('');
+/* badges, streak, points (shared with the class board via badges.js) */
+var H=window.hveBadges?hveBadges():{badges:[],earned:0,streak:0,best:0,score:0};
+function tw(en,ta){return en+'<span class="ta">'+ta+'</span>'}
+document.getElementById('streak').innerHTML='<b>\uD83D\uDD25 '+H.streak+'</b> '+(H.streak===1?'day':'days')+' in a row'+(H.streak?'':'. Start today!')+'<span class="ta">'+(H.streak?'தொடர்ச்சியாக '+H.streak+' நாள்':'இன்று தொடங்குங்கள்!')+'</span><div class="sub">Best: '+H.best+' · Points: '+H.score+' <span class="ta" style="display:inline">· சிறந்தது: '+H.best+' · புள்ளிகள்: '+H.score+'</span></div>';
+document.getElementById('badges').innerHTML=H.badges.map(function(x){return '<div class="b'+(x[1]?' on':'')+'"><b>'+x[2]+' '+x[3]+'</b><br>'+x[4]+(x[1]?'':' (not yet)')+'<span class="ta" style="font-size:14px">'+x[5]+'</span></div>'}).join('');
+document.getElementById('bcount').textContent=H.earned+' of '+H.badges.length;
+var seenB=[];try{seenB=JSON.parse(localStorage.getItem('hve_bseen')||'[]')}catch(e){}
+var fresh=H.badges.filter(function(x){return x[1]&&seenB.indexOf(x[0])<0});
+if(fresh.length){try{localStorage.setItem('hve_bseen',JSON.stringify(H.badges.filter(function(x){return x[1]}).map(function(x){return x[0]})))}catch(e){}
+ setTimeout(function(){if(window.hveKarthi){var nm=fresh.map(function(x){return x[3]}).join(', ');document.getElementById('badges').parentNode.insertBefore(hveKarthi.say('cheer','New badge: '+nm+'. Well done!','புதிய badge: '+nm+'. சபாஷ்!',70),document.getElementById('badges'))}},900)}
+/* class board (optional) */
+var ADJ=['Brave','Calm','Clever','Kind','Swift','Bright','Honest','Cheerful'],ANI=['Peacock','Tiger','Eagle','Dolphin','Elephant','Koel','Parrot','Lion'];
+function nk(){try{return JSON.parse(localStorage.getItem('hve_nick')||'null')}catch(e){return null}}
+function opts(a,sel){return a.map(function(x){return '<option'+(x===sel?' selected':'')+'>'+x+'</option>'}).join('')}
+var lb=document.getElementById('lb'),J=window.hveJoin&&hveJoin.get&&hveJoin.get();
+function drawLb(){
+ if(!J){lb.innerHTML='<p>Join your class online to take part in the optional class board.<span class="ta">விருப்பமான class board-ல் பங்கேற்க, உங்கள் class-ல் online-ல் join செய்யுங்கள்.</span></p><a class="btn" href="join.html">Join your class</a>';return}
+ var n=nk()||{nk:'',lo:0},p=(n.nk||'').split(' ');
+ lb.innerHTML='<p class="sub">The board shows nicknames only, never names or register numbers. It ranks points for steady effort, not marks.<span class="ta">Board-ல் புனைப்பெயர் மட்டும் தெரியும்; பெயர், register number தெரியாது. இது மதிப்பெண் அல்ல, தொடர் முயற்சிக்கான புள்ளிகள்.</span></p>'+
+ '<div class="fr"><select id="na" aria-label="Adjective">'+opts(ADJ,p[0])+'</select><select id="nn" aria-label="Animal">'+opts(ANI,p[1])+'</select><select id="nm" aria-label="Number">'+Array.apply(null,Array(99)).map(function(_,i){return '<option'+(String(i+1)===p[2]?' selected':'')+'>'+(i+1)+'</option>'}).join('')+'</select></div>'+
+ '<label class="ck"><input type="checkbox" id="lo"'+(n.lo?' checked':'')+'><span>Show me on the class board<span class="ta">Class board-ல் என்னைக் காட்டுங்கள்</span></span></label><div class="fr"><button type="button" id="sv">Save</button><button type="button" id="sb">Show the board</button></div><p class="sub" id="lm" aria-live="polite"></p><div id="lt"></div>'}
+drawLb();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('button');if(!b||!J)return;var lm=document.getElementById('lm');
+ if(b.id==='sv'){var o={nk:document.getElementById('na').value+' '+document.getElementById('nn').value+' '+document.getElementById('nm').value,lo:document.getElementById('lo').checked?1:0};try{localStorage.setItem('hve_nick',JSON.stringify(o))}catch(x){}hveJoin.sync(true);lm.innerHTML=tw(o.lo?'Saved. You will appear on the board after your next sync.':'Saved. You are not on the board.',o.lo?'சேமிக்கப்பட்டது. அடுத்த sync-க்குப் பிறகு board-ல் தெரிவீர்கள்.':'சேமிக்கப்பட்டது. நீங்கள் board-ல் இல்லை.')}
+ if(b.id==='sb'){lm.textContent='…';hveJoin.post(hveJoin.auth({op:'lb'})).then(function(r){if(!r||!r.ok)throw 0;var t='<table class="tb"><tr><th>#</th><th>Nickname</th><th>Points</th></tr>'+r.top.map(function(x,i){return '<tr'+(x.me?' class="me"':'')+'><td>'+x.r+'</td><td>'+x.n+'</td><td>'+x.s+'</td></tr>'}).join('')+'</table>';lm.innerHTML=r.total?(r.me?tw('Your rank: '+r.me.r+' of '+r.total,'உங்கள் rank: '+r.me.r+' / '+r.total):tw('Not on the board yet. '+r.total+' learners are on it.','நீங்கள் இன்னும் board-ல் இல்லை. '+r.total+' பேர் உள்ளனர்.')):tw('No one has joined the board yet.','இன்னும் யாரும் board-ல் சேரவில்லை.');document.getElementById('lt').innerHTML=r.total?t:''}).catch(function(){lm.innerHTML=tw('Could not reach the class register. Try again later.','Class register-ஐ அடைய முடியவில்லை. பிறகு முயற்சி செய்யுங்கள்.')})}});
 try{window.hveTrack&&hveTrack('view','passport')}catch(e){}
 })();
 </script>
 <script src="track.js?v=20261111b"></script>
-<script src="nav.js?v=20261226h"></script>
+<script src="nav.js?v=20261226i"></script>
 </body></html>

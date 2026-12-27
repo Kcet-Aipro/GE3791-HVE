@@ -2,6 +2,7 @@
    After joining, progress counts, exit tickets and reflections the learner chooses to send reach the teacher's register.
    Stored on the phone: hve_join {reg, tok, mask}, hve_q (outbox for items not yet sent). Marks are never shown or sent. */
 (function(){
+if(!window.hveBadges){var bs=document.createElement("script");bs.src="badges.js?v=20261226j";document.head.appendChild(bs)}
 var S=window.SITE||{},EP=(S.analytics||{}).endpoint;
 function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||"null");return v==null?d:v}catch(e){return d}}
 function wr(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
@@ -17,7 +18,7 @@ function flush(){var j=J();if(!j||busy||(navigator.onLine===false))return;var q=
   }).catch(function(){busy=false})})()}
 function send(item){var q=rd("hve_q",[]);item.cid=item.cid||Math.random().toString(36).slice(2)+Date.now().toString(36);q.push(item);wr("hve_q",q.slice(-40));flush();return item.cid}
 function snap(){var d0=rd("hve_diag",null),d2=rd("hve_diag2",null),ur=rd("hve_ur",{}),n=0;for(var k in ur)if(ur[k]&&String(ur[k]).trim())n++;
- return{d0:d0?d0.tot:null,d2:d2?d2.tot:null,up:rd("hve_up",{}),uq:rd("hve_uq",{}),refl:n}}
+ var bb=window.hveBadges?hveBadges():null,nk=rd("hve_nick",null);return{d0:d0?d0.tot:null,d2:d2?d2.tot:null,up:rd("hve_up",{}),uq:rd("hve_uq",{}),refl:n,b:bb?{score:bb.score,badges:bb.earned,streak:bb.best,nk:nk&&nk.nk||"",lo:nk&&nk.lo?1:0}:null}}
 function sync(force){var j=J();if(!j||!EP)return;var t=+localStorage.getItem("hve_ls")||0;if(!force&&Date.now()-t<600000)return;
  try{localStorage.setItem("hve_ls",String(Date.now()))}catch(e){}
  var b=JSON.stringify(auth({op:"sync",s:snap()}));
