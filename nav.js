@@ -7,6 +7,10 @@ var exam=window.hveExamOn?hveExamOn():false;
 function rd(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function wr(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var H=document.documentElement;if(home)H.classList.add("home");
+var TH=["","saarathi","night"],THN=["Classic","Saarathi","Night"],thi=TH.indexOf(rd("hve_th")||"");if(thi<0)thi=0;
+function applyTh(){if(TH[thi])H.setAttribute("data-th",TH[thi]);else H.removeAttribute("data-th");var q=document.querySelectorAll('[data-s="th"]');for(var i=0;i<q.length;i++)q[i].textContent=THN[thi]}
+applyTh();
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest('button[data-v="th"]');if(!b)return;thi=(thi+1)%3;wr("hve_th",TH[thi]);applyTh()});
 var SIZES=[0.9,1,1.12,1.25,1.4];
 var fi=rd("hve_fi");if(fi===null){var o=rd("hve_fs");fi=o?[1,2,3][+o]||1:1}fi=+fi;if(!(fi>=0&&fi<5))fi=1;
 var hc=rd("hve_hc")==="1",to=rd("hve_to")==="1",pm=false;
@@ -17,7 +21,7 @@ var TA=/[\u0B80-\u0BFF]+(?:[\s,.\u00B7\-\u2013?!:;()]+[\u0B80-\u0BFF]+)*/g,tmr=n
 function strip(){if(!document.body)return;var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(x){var p=x.parentNode;if(!p||!/[\u0B80-\u0BFF]/.test(x.nodeValue))return 3;if(p.closest&&p.closest("nav,script,style,textarea,.tx,[lang=ta],.ta,#vpres"))return 3;return 1}});
  var L=[];while(w.nextNode())L.push(w.currentNode);
  L.forEach(function(x){var s=x.nodeValue,f=document.createDocumentFragment(),i=0,m;TA.lastIndex=0;while((m=TA.exec(s))){if(m.index>i)f.appendChild(document.createTextNode(s.slice(i,m.index)));var sp=document.createElement("span");sp.className="tx";sp.textContent=m[0];f.appendChild(sp);i=m.index+m[0].length}if(i<s.length)f.appendChild(document.createTextNode(s.slice(i)));x.parentNode.replaceChild(f,x)})}
-function sync(){H.classList.remove("tf");H.classList.toggle("tamiloff",to);H.classList.toggle("hc",hc);H.classList.toggle("pm",pm);
+function sync(){applyTh();H.classList.remove("tf");H.classList.toggle("tamiloff",to);H.classList.toggle("hc",hc);H.classList.toggle("pm",pm);
  var z=pm?1.35:SIZES[fi];document.body.style.zoom=z===1?"":z;
  var q=function(k,t){var e=document.querySelectorAll('[data-s="'+k+'"]');for(var i=0;i<e.length;i++)e[i].textContent=t};
  q("ta",to?"OFF":"ON");
@@ -28,17 +32,18 @@ function sync(){H.classList.remove("tf");H.classList.toggle("tamiloff",to);H.cla
 var NM=["","Democratic Values","Secular Values","Scientific Values","Social Ethics","Scientific Ethics"],RM=["","I","II","III","IV","V"];
 function fam(label,fn){return{fam:label,f:[1,2,3,4,5].map(fn)}}
 var G=[
-["Home",[["index.html","Home page"],["join.html","Join your class"],["ask.html","Ask my teacher"],["pulse.html","Mid-semester pulse"],["orientation.html","Day 0: begin here"],["syllabus.html","Syllabus and outcomes"],["index.html#schedule","Weekly schedule"],["index.html#assessment","Assessment"]]],
+["Home",[["index.html","Home page"],["orientation.html","Day 0: begin here"],["howto.html","How to use this site"],["syllabus.html","Syllabus and outcomes"],["index.html#schedule","Schedule and assessment"],["join.html","Join your class"],["ask.html","Ask my teacher"],["pulse.html","Mid-semester pulse"],["passport.html","My passport"]]],
 ["Units",[1,2,3,4,5].map(function(u){return["unit"+u+".html","Unit "+RM[u]+" "+NM[u]]})],
-["Visualise and Learn",[fam("Unit path",function(u){return"unit"+u+".html#path"}),S.maps===true?fam("Concept map",function(u){return"mindmap.html#u"+u}):null,fam("Campus story",function(u){return"story.html#e"+u}),fam("Slides and handouts",function(u){return"unit"+u+".html#materials"}),["glossary.html","Tamil glossary"],["simulation.html","Simulation"]]],
-["Practise",[fam("Unit quiz",function(u){return"unit"+u+".html#quiz"}),["practice.html","Practice quiz and game"],["quiz.html","Case quiz"],["ticket.html","After class ticket"],["orientation.html?mode=end","End check"],["passport.html","My passport"]]],
-["AI Coach",[["coach.html","Build your prompt"],["coach.html#rules","5 rules for using AI"],["coach.html#after","After the chat"],["agent.html","Class agent"]]],
+["Visualise and Learn",[S.maps===true?fam("Concept map",function(u){return"mindmap.html#u"+u}):null,fam("Campus story",function(u){return"story.html#e"+u}),fam("Slides and handouts",function(u){return"unit"+u+".html#materials"}),["glossary.html","Tamil glossary"],["simulation.html","Simulation"]]],
+["Practise",[fam("Unit quiz",function(u){return"unit"+u+".html#quiz"}),["practice.html","Practice quiz and game"],["quiz.html","Case quiz"],["ticket.html","After class ticket"],["orientation.html?mode=end","End-of-course check"]]],
+["AI Coach",[["coach.html","Build your prompt"],["agent.html","Class agent"]]],
 ["Team arena",[fam("Class vote",function(u){return"vote.html#d"+(2*u-1)}),fam("Role-play",function(u){return"roleplay.html#u"+u})]]
 ];
 G.push(["Exam",[["revision.html","Exam revision"],["last24.html","Last 24 hours"]]]);
 function item(l){if(l.fam)return'<div class="fam"><span class="fl">'+l.fam+'</span><span class="fc">'+l.f.map(function(f,i){return'<a href="'+f+'" aria-label="'+l.fam+', Unit '+RM[i+1]+'">'+RM[i+1]+'</a>'}).join("")+'</span></div>';return'<a href="'+l[0]+'">'+l[1]+'</a>'}
 var h=G.map(function(g){return'<details class="dd"'+(g[0]==="Exam"?' id="examgrp"':'')+'><summary>'+g[0]+'</summary><div class="dm">'+g[1].filter(Boolean).map(item).join("")+'</div></details>'}).join("");
-h+='<div class="tl"><button type="button" data-v="ta" aria-pressed="true">\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD: <b data-s="ta">ON</b></button><button type="button" data-v="ls" id="vlis">\uD83D\uDD0A Listen</button><button type="button" data-v="fm" aria-label="Smaller text">A\u2212</button><button type="button" data-v="fp" aria-label="Bigger text">A+</button><button type="button" data-v="hc" aria-label="High contrast" aria-pressed="false">Contrast</button></div>';
+h+='<a class="sr" href="search.html">\uD83D\uDD0D Search</a>';
+h+='<div class="tl"><button type="button" data-v="ta" aria-pressed="true">\u0BA4\u0BAE\u0BBF\u0BB4\u0BCD: <b data-s="ta">ON</b></button><button type="button" data-v="ls" id="vlis">\uD83D\uDD0A Listen</button><button type="button" data-v="fm" aria-label="Smaller text">A\u2212</button><button type="button" data-v="fp" aria-label="Bigger text">A+</button><button type="button" data-v="hc" aria-label="High contrast" aria-pressed="false">Contrast</button><button type="button" data-v="th" aria-label="Change theme">\uD83C\uDFA8 Theme: <b data-s="th">Classic</b></button></div>';
 var nav=document.querySelector("nav.nav");
 if(nav){nav.innerHTML=h}
 else{var kb=document.querySelector(".kbanner");nav=document.createElement("nav");nav.className="gnav";nav.setAttribute("aria-label","Sections");nav.innerHTML=h;
@@ -50,7 +55,7 @@ var b=document.createElement("div");b.id="gnote";b.setAttribute("role","status")
 b.innerHTML='<span style="font-size:20px" aria-hidden="true">\uD83D\uDCE2</span><div style="flex:1"><b>'+E(NT.en)+'</b>'+(NT.ta?'<div lang="ta" style="display:block;color:#6b5800;font-size:.95em">'+E(NT.ta)+'</div>':'')+'</div><button type="button" aria-label="Close notice" style="font:inherit;border:0;background:transparent;color:inherit;font-size:20px;cursor:pointer">\u2715</button>';
 nav.parentNode.insertBefore(b,nav.nextSibling);b.querySelector("button").onclick=function(){try{localStorage.setItem("hve_nd",id)}catch(e){}b.remove()};
 var st=document.createElement("style");st.textContent="html.pm #gnote{display:none!important}@media print{#gnote{display:none!important}}";document.head.appendChild(st)})();
- var st=document.createElement("style");st.textContent=".gnav{position:sticky;top:0;z-index:30;background:#1f3864;display:flex;flex-wrap:wrap;gap:0 2px;justify-content:center;padding:0 8px}.gnav .dd{position:relative}.gnav .dd summary{list-style:none;cursor:pointer;color:#fff;padding:12px 10px;font-weight:700;font-size:15px;border-bottom:3px solid transparent}.gnav .dd summary::-webkit-details-marker{display:none}.gnav .dd summary:after{content:' \\25BE'}.gnav .dd[open] summary,.gnav .dd summary:hover{border-bottom-color:#fff}.gnav .dm{position:absolute;left:0;top:100%;min-width:230px;background:#1f3864;border:1px solid rgba(255,255,255,.35);border-radius:0 0 8px 8px;padding:4px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}.gnav .dm>a{display:block;color:#fff;font-size:15px;padding:11px 16px;text-decoration:none}.gnav .dm>a:hover{background:rgba(255,255,255,.14)}";
+ var st=document.createElement("style");st.textContent=".gnav{position:sticky;top:0;z-index:30;background:#1f3864;display:flex;flex-wrap:wrap;gap:0 2px;justify-content:center;padding:0 8px}.gnav .dd{position:relative}.gnav .dd summary{list-style:none;cursor:pointer;color:#fff;padding:12px 10px;font-weight:700;font-size:15px;border-bottom:3px solid transparent}.gnav .dd summary::-webkit-details-marker{display:none}.gnav .dd summary:after{content:' \\25BE'}.gnav .dd[open] summary,.gnav .dd summary:hover{border-bottom-color:#fff}.gnav .dm{position:absolute;left:0;top:100%;min-width:230px;background:#1f3864;border:1px solid rgba(255,255,255,.35);border-radius:0 0 8px 8px;padding:4px 0;box-shadow:0 6px 16px rgba(0,0,0,.25)}.gnav .dm>a{display:block;color:#fff;font-size:15px;padding:11px 16px;text-decoration:none}.gnav .dm>a:hover{background:rgba(255,255,255,.14)}html[data-th=saarathi]{--bg:#fbf6ef;--card:#fff;--ink:#1d1b3a;--mut:#5f5a78;--navy:#2c2f86;--line:#e5dac9;--ok:#1b7f3b;--bad:#b3261e;color-scheme:light}html[data-th=night]{--bg:#0e1119;--card:#181d2b;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c;--ok:#74d08f;--bad:#ff9a92;color-scheme:dark}html[data-th=saarathi] .gnav,html[data-th=saarathi] .gnav .dm,html[data-th=saarathi] nav.nav{background:#2c2f86}html[data-th=saarathi] .gnav .dd[open] summary,html[data-th=saarathi] .gnav .dd summary:hover,html[data-th=saarathi] .gnav .sr:hover{border-bottom-color:#f4a21a}html[data-th=night] .gnav,html[data-th=night] .gnav .dm{background:#161b2b}html[data-th=night] .big,html[data-th=night] .btn.p,html[data-th=night] button.big{color:#10151f}.gnav .sr,nav.nav .sr{color:#fff;padding:12px 10px;font-weight:700;font-size:15px;text-decoration:none;border-bottom:3px solid transparent}.gnav .sr:hover,nav.nav .sr:hover{border-bottom-color:#fff}";
  document.head.appendChild(st)}
 var vs=document.createElement("style");
 vs.textContent=".nav .dm>a{display:block}html.tamiloff [lang=ta],html.tamiloff .ta,html.tamiloff .tx{display:none!important}"+
@@ -62,7 +67,7 @@ vs.textContent=".nav .dm>a{display:block}html.tamiloff [lang=ta],html.tamiloff .
 "@media(min-width:1024px){html:not(.home) main{max-width:980px}body[data-u] main{max-width:1180px}body[data-u] #app{column-count:2;column-gap:18px}body[data-u] #app .card,body[data-u] #app .step{break-inside:avoid}body[data-u] #app .hd,body[data-u] #app .wide,body[data-u] #app .toc{column-span:all}}"+
 "html.hc body,html.hc body *{background-color:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}html.hc a,html.hc a *{color:#ffeb3b!important}html.hc .card,html.hc .block,html.hc button,html.hc .btn,html.hc details,html.hc .dm{border:2px solid #fff!important}";
 document.head.appendChild(vs);
-if(!window.hveKarthi){var ks=document.createElement("script");ks.src="karthi.js?v=20261226i";document.head.appendChild(ks)}
+if(!window.hveSaarathi){var ks=document.createElement("script");ks.src="saarathi.js?v=20261227b";document.head.appendChild(ks)}
 if(!window.hveJoin){var js=document.createElement("script");js.src="join.js?v=20261226j";document.head.appendChild(js)}
 var xb=document.createElement("button");xb.id="vpres";xb.type="button";xb.textContent="\uD83D\uDDA5 Present";document.body.appendChild(xb);
 /* footer: contact on every inner page */

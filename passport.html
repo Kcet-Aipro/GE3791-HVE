@@ -59,7 +59,7 @@ document.getElementById('bcount').textContent=H.earned+' of '+H.badges.length;
 var seenB=[];try{seenB=JSON.parse(localStorage.getItem('hve_bseen')||'[]')}catch(e){}
 var fresh=H.badges.filter(function(x){return x[1]&&seenB.indexOf(x[0])<0});
 if(fresh.length){try{localStorage.setItem('hve_bseen',JSON.stringify(H.badges.filter(function(x){return x[1]}).map(function(x){return x[0]})))}catch(e){}
- setTimeout(function(){if(window.hveKarthi){var nm=fresh.map(function(x){return x[3]}).join(', ');document.getElementById('badges').parentNode.insertBefore(hveKarthi.say('cheer','New badge: '+nm+'. Well done!','புதிய badge: '+nm+'. சபாஷ்!',70),document.getElementById('badges'))}},900)}
+ setTimeout(function(){if(window.hveSaarathi){var nm=fresh.map(function(x){return x[3]}).join(', ');document.getElementById('badges').parentNode.insertBefore(hveSaarathi.say('cheer','New badge: '+nm+'. Well done!','புதிய badge: '+nm+'. சபாஷ்!',70),document.getElementById('badges'))}},900)}
 /* class board (optional) */
 var ADJ=['Brave','Calm','Clever','Kind','Swift','Bright','Honest','Cheerful'],ANI=['Peacock','Tiger','Eagle','Dolphin','Elephant','Koel','Parrot','Lion'];
 function nk(){try{return JSON.parse(localStorage.getItem('hve_nick')||'null')}catch(e){return null}}
@@ -79,5 +79,5 @@ try{window.hveTrack&&hveTrack('view','passport')}catch(e){}
 })();
 </script>
 <script src="track.js?v=20261111b"></script>
-<script src="nav.js?v=20261226j"></script>
+<script src="nav.js?v=20261227b"></script>
 </body></html>
