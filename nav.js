@@ -28,7 +28,7 @@ function sync(){H.classList.remove("tf");H.classList.toggle("tamiloff",to);H.cla
 var NM=["","Democratic Values","Secular Values","Scientific Values","Social Ethics","Scientific Ethics"],RM=["","I","II","III","IV","V"];
 function fam(label,fn){return{fam:label,f:[1,2,3,4,5].map(fn)}}
 var G=[
-["Home",[["index.html","Home page"],["join.html","Join your class"],["ask.html","Ask my teacher"],["orientation.html","Day 0: begin here"],["syllabus.html","Syllabus and outcomes"],["index.html#schedule","Weekly schedule"],["index.html#assessment","Assessment"]]],
+["Home",[["index.html","Home page"],["join.html","Join your class"],["ask.html","Ask my teacher"],["pulse.html","Mid-semester pulse"],["orientation.html","Day 0: begin here"],["syllabus.html","Syllabus and outcomes"],["index.html#schedule","Weekly schedule"],["index.html#assessment","Assessment"]]],
 ["Units",[1,2,3,4,5].map(function(u){return["unit"+u+".html","Unit "+RM[u]+" "+NM[u]]})],
 ["Visualise and Learn",[fam("Unit path",function(u){return"unit"+u+".html#path"}),S.maps===true?fam("Concept map",function(u){return"mindmap.html#u"+u}):null,fam("Campus story",function(u){return"story.html#e"+u}),fam("Slides and handouts",function(u){return"unit"+u+".html#materials"}),["glossary.html","Tamil glossary"],["simulation.html","Simulation"]]],
 ["Practise",[fam("Unit quiz",function(u){return"unit"+u+".html#quiz"}),["practice.html","Practice quiz and game"],["quiz.html","Case quiz"],["ticket.html","After class ticket"],["orientation.html?mode=end","End check"],["passport.html","My passport"]]],

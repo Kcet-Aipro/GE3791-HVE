@@ -15,6 +15,7 @@ window.hveBadges=function(){
  var now=new Date(),td=ymd(now),yd=ymd(new Date(now.getFullYear(),now.getMonth(),now.getDate()-1)),cur=0,L=days.length;
  if(L&&(days[L-1]===td||days[L-1]===yd)){cur=1;for(i=L-1;i>0&&Math.round((new Date(days[i])-new Date(days[i-1]))/864e5)===1;i--)cur++}
  var ex=rd("hve_exit",[]).length,rp=0;try{for(var k=0;k<localStorage.length;k++){var key=localStorage.key(k);if(/^hve_rp\d?$/.test(key)){var o=JSON.parse(localStorage.getItem(key)||"null");if(o&&(o.role!==""&&o.role!=null||(o.a5||"").trim()))rp++}}}catch(e){}
+ var pr=rd("hve_pair",{}),pairDone=0;for(var pk in pr)pairDone+=(pr[pk]||[]).filter(Boolean).length;
  var j=rd("hve_join",null),ai=localStorage.getItem("hve_ai")==="1",all=per.every(function(n){return n>0});
  var B=[
   ["first",got>0,"\uD83C\uDF31","First step","Earned your first stamp","முதல் stamp கிடைத்தது"],
@@ -27,6 +28,7 @@ window.hveBadges=function(){
   ["quiz",quizU>=3,"\u2753","Quiz star","Practised the quiz in 3 units","3 units-ல் quiz பயிற்சி செய்தீர்கள்"],
   ["role",rp>=1,"\uD83C\uDFAD","Role-player","Tried a role-play","ஒரு role-play முயற்சி செய்தீர்கள்"],
   ["ai",ai,"\uD83E\uDD16","AI-smart","Copied a prompt from the AI Coach","AI Coach-ல் prompt copy செய்தீர்கள்"],
+  ["team",pairDone>=3,"\uD83D\uDC65","Team player","Did 3 pair-and-share prompts","3 pair-and-share செயல்களைச் செய்தீர்கள்"],
   ["member",!!j,"\uD83E\uDD1D","Class member","Joined your class online","உங்கள் class-ல் online-ல் join செய்தீர்கள்"]];
  var earned=B.filter(function(x){return x[1]}).length;
  return{got:got,total:total,per:per,streak:cur,best:best,badges:B,earned:earned,score:got+2*earned+Math.min(best,14)}};

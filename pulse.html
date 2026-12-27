@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GE3791 Mid-semester pulse</title>
+<style>
+:root{--bg:#f6f8fc;--card:#fff;--ink:#1b2437;--mut:#5b667d;--navy:#1f3864;--line:#d5dcea;--c:#14877c}
+@media(prefers-color-scheme:dark){:root{--bg:#10151f;--card:#1a2130;--ink:#e8edf7;--mut:#9aa6bd;--navy:#9db8ee;--line:#2d374c}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 system-ui,"Noto Sans Tamil",sans-serif}
+main{max-width:720px;margin:0 auto;padding:16px}a{color:var(--navy)}h1{font-size:22px;color:var(--navy);margin:4px 0}h2{font-size:19px;margin:0 0 6px;color:var(--navy)}
+.kbanner{display:block;background:#fff;border-bottom:3px solid #1f3864;margin:0 0 8px}.kbanner img{display:block;width:100%;max-width:1045px;height:auto;margin:0 auto}.kbanner.nobanner img{display:none}.kbanner.nobanner:before{content:"Krishnasamy College of Engineering & Technology, Cuddalore";display:block;padding:14px 16px;font-weight:700;color:#1f3864}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:12px 0}.sub{color:var(--mut);font-size:15px}.ta{color:var(--mut)}
+.safe{background:#fff7e0;color:#4a3b00;border-radius:10px;padding:10px 14px;font-size:16px}
+button{font:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);background:var(--card);color:var(--navy);font-weight:700;cursor:pointer}
+label{display:flex;gap:10px;align-items:flex-start;margin:8px 0}input[type=radio],input[type=checkbox]{width:22px;height:22px;margin-top:4px;flex:none;accent-color:var(--navy)}
+textarea{width:100%;font:inherit;padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:70px;margin:4px 0}
+.fs b{display:block;margin-top:8px}
+
+select{font:inherit;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%;margin:4px 0 8px;max-width:100%}
+.out{min-height:170px;font-size:16px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}a.btn{display:inline-block;text-decoration:none;padding:9px 14px;border-radius:10px;border:2px solid var(--navy);font-weight:700}
+.big{background:var(--navy);color:#fff}@media(prefers-color-scheme:dark){.big{color:#10151f}}.tb{width:100%;border-collapse:collapse}.tb td,.tb th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top;font-size:16px}.cp{background:#fff7e0;color:#4a3b00;border-radius:8px;padding:8px 12px;margin:6px 0;font-size:16px}
+.cnt{font-size:14px;color:var(--mut);text-align:right}.q{border-top:1px solid var(--line);padding:10px 0}.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}.opt label{position:relative;flex:1 1 120px;border:2px solid var(--navy);border-radius:10px;padding:8px 10px;cursor:pointer;text-align:center;font-size:16px}.opt input{position:absolute;opacity:0}.opt label:has(input:checked){background:var(--navy);color:#fff}.opt label:has(input:focus-visible){outline:3px solid #f4a21a}textarea{min-height:90px}
+.big .ta{color:inherit}</style></head><body><a class="kbanner" href="index.html"><img src="kcet-banner.jpg" width="1045" height="205" onerror="this.onerror=null;this.parentNode.className+=' nobanner'" alt="Krishnasamy College of Engineering and Technology, Cuddalore"></a>
+<main>
+<p class="sub"><a href="index.html">← Course home</a> · <a href="ask.html">Ask my teacher</a> · <a href="join.html">Join page</a></p>
+<h1 id="h"></h1><p id="lead"></p>
+<div class="card" id="gate" hidden></div>
+<div class="card" id="form" hidden></div>
+</main>
+<script>
+(function(){
+var T={
+ title:["Mid-semester pulse","பருவ நடுவில் ஒரு கருத்துக் கணிப்பு"],
+ lead:["Three quick questions. Your answers help me teach better. It takes one minute.","மூன்று சிறு கேள்விகள். உங்கள் பதில்கள் நான் நன்றாகக் கற்பிக்க உதவும். ஒரு நிமிடம் போதும்."],
+ nj:["Join your class to send your answers. Other learners cannot see them.","உங்கள் பதில்களை அனுப்ப class-ல் join செய்யுங்கள். மற்ற மாணவர்களுக்குத் தெரியாது."],
+ jb:["Join your class","உங்கள் class-ல் join செய்யுங்கள்"],
+ q1:["The pace of the class is…","வகுப்பின் வேகம்…"],
+ q2:["I understand the lessons…","பாடங்கள் எனக்குப் புரிகின்றன…"],
+ q3:["I feel confident to write the exam…","தேர்வு எழுத எனக்கு நம்பிக்கை உள்ளது…"],
+ q4:["One thing that would help me learn better (optional, up to 200 letters)","நான் நன்றாகக் கற்க உதவும் ஒரு விஷயம் (விருப்பம், 200 எழுத்துகள் வரை)"],
+ slow:["Too slow","மிக மெதுவாக"],right:["Just right","சரியாக"],fast:["Too fast","மிக வேகமாக"],
+ a1:["Not at all","சிறிதும் இல்லை"],a2:["A little","கொஞ்சம்"],a3:["Mostly","பெரும்பாலும்"],a4:["Fully","முழுமையாக"],
+ c1:["Not yet","இன்னும் இல்லை"],c4:["Very","மிகவும்"],
+ an:["Send without my name (your teacher sees only your branch)","என் பெயர் இல்லாமல் அனுப்பு (ஆசிரியருக்கு உங்கள் branch மட்டும் தெரியும்)"],
+ sd:["Send","அனுப்பு"],
+ ok:["Thank you! I will read every answer.","நன்றி! ஒவ்வொரு பதிலையும் படிப்பேன்."],
+ wt:["Saved on your phone. It will be sent when you are online.","உங்கள் போனில் சேமிக்கப்பட்டது. Online வந்ததும் அனுப்பப்படும்."],
+ nd:["Please answer the three questions.","மூன்று கேள்விகளுக்கும் பதில் சொல்லுங்கள்."],
+ dn:["You have already answered this week. Thank you!","இந்த வாரம் நீங்கள் ஏற்கனவே பதில் அளித்துவிட்டீர்கள். நன்றி!"]};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function two(k){return esc(T[k][0])+'<span class="ta"> · '+esc(T[k][1])+'</span>'}
+function $(i){return document.getElementById(i)}
+function rd(k,d){try{var v=JSON.parse(localStorage.getItem(k)||'null');return v==null?d:v}catch(e){return d}}
+function wk(){var d=new Date(),t=new Date(d.getFullYear(),d.getMonth(),d.getDate()),y=t.getFullYear(),j=new Date(y,0,1);return y+'-'+Math.floor(((t-j)/864e5+j.getDay())/7)}
+$('h').innerHTML=two('title');$('lead').innerHTML=two('lead');
+function joined(){var j=rd('hve_join',null);return !!(j&&j.reg&&j.tok)}
+function opts(n,items){return '<div class="opt">'+items.map(function(x){return '<label><input type="radio" name="'+n+'" value="'+x[0]+'"><span>'+esc(T[x[1]][0])+'<br><span class="ta">'+esc(T[x[1]][1])+'</span></span></label>'}).join('')+'</div>'}
+function draw(){
+ if(!joined()){$('gate').hidden=false;$('form').hidden=true;$('gate').innerHTML='<p>'+two('nj')+'</p><a class="btn big" href="join.html">'+two('jb')+'</a>';return}
+ $('gate').hidden=true;$('form').hidden=false;
+ if(rd('hve_pulse','')===wk()){$('form').innerHTML='<p>'+two('dn')+'</p>';return}
+ $('form').innerHTML='<div class="q"><b>1. '+two('q1')+'</b>'+opts('p',[[1,'slow'],[2,'right'],[3,'fast']])+'</div><div class="q"><b>2. '+two('q2')+'</b>'+opts('c',[[1,'a1'],[2,'a2'],[3,'a3'],[4,'a4']])+'</div><div class="q"><b>3. '+two('q3')+'</b>'+opts('f',[[1,'c1'],[2,'a2'],[3,'a3'],[4,'c4']])+'</div><div class="q"><label style="display:block"><b>4. '+two('q4')+'</b><textarea id="t" maxlength="200" aria-label="Comment"></textarea></label></div><label style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="an" checked><span>'+two('an')+'</span></label><div class="row"><button type="button" class="big" id="s">'+two('sd')+'</button></div><p id="m" aria-live="polite"></p>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('#s');if(!b)return;var g=function(n){var r=document.querySelector('input[name='+n+']:checked');return r?+r.value:0},p=g('p'),c=g('c'),f=g('f'),m=$('m');
+ if(!p||!c||!f){m.innerHTML=two('nd');return}
+ if(!window.hveJoin){m.innerHTML=two('wt');return}
+ hveJoin.send({kind:'pulse',p:p,c:c,f:f,a:$('t').value.trim(),anon:$('an').checked?1:0});
+ try{localStorage.setItem('hve_pulse',JSON.stringify(wk()))}catch(x){}
+ $('form').innerHTML='<p>'+two(navigator.onLine===false?'wt':'ok')+'</p>'});
+draw();
+})();
+</script>
+<script src="track.js?v=20261111b"></script>
+<script src="nav.js?v=20261226j"></script>
+</body></html>
