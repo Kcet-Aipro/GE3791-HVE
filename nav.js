@@ -67,7 +67,7 @@ vs.textContent=".nav .dm>a{display:block}html.tamiloff [lang=ta],html.tamiloff .
 "@media(min-width:1024px){html:not(.home) main{max-width:980px}body[data-u] main{max-width:1180px}body[data-u] #app{column-count:2;column-gap:18px}body[data-u] #app .card,body[data-u] #app .step{break-inside:avoid}body[data-u] #app .hd,body[data-u] #app .wide,body[data-u] #app .toc{column-span:all}}"+
 "html.hc body,html.hc body *{background-color:#000!important;color:#fff!important;border-color:#fff!important;box-shadow:none!important;text-shadow:none!important}html.hc a,html.hc a *{color:#ffeb3b!important}html.hc .card,html.hc .block,html.hc button,html.hc .btn,html.hc details,html.hc .dm{border:2px solid #fff!important}";
 document.head.appendChild(vs);
-if(!window.hveSaarathi){var ks=document.createElement("script");ks.src="saarathi.js?v=20261227b";document.head.appendChild(ks)}
+if(!window.hveSaarathi){var ks=document.createElement("script");ks.src="saarathi.js?v=20261227c";document.head.appendChild(ks)}
 if(!window.hveJoin){var js=document.createElement("script");js.src="join.js?v=20261226j";document.head.appendChild(js)}
 var xb=document.createElement("button");xb.id="vpres";xb.type="button";xb.textContent="\uD83D\uDDA5 Present";document.body.appendChild(xb);
 /* footer: contact on every inner page */

@@ -41,6 +41,7 @@ var P=(location.pathname.split('/').pop()||'index.html').toLowerCase(),u=+(docum
 function once(){
  if(document.querySelector('.ks.lead'))return;
  if(P==='orientation.html'){var h=document.getElementById('ph');if(h)h.parentNode.insertBefore(bubble('smile','d0',92,'lead'),h.nextSibling)}
+ else if(P==='ask.html'){var ld=document.getElementById('lead');if(ld)ld.parentNode.insertBefore(bubble('smile',['Your teacher reads every doubt personally. Saarathi only guides, so no AI answer comes here.','உங்கள் ஆசிரியரே ஒவ்வொரு சந்தேகத்தையும் நேரில் படிப்பார். சாரதி வழிகாட்டி மட்டுமே; இங்கே AI பதில் வராது.'],70,'lead'),ld.nextSibling)}
  else if(u){var hd=document.querySelector('#app .hd');if(hd)hd.parentNode.insertBefore(bubble('think','u'+u,84,'lead'),hd.nextSibling)}}
 once();setTimeout(once,600);setTimeout(once,1800);
 /* quiz feedback and ticket thank-you */
